@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reps 101 — Tutorial per principianti</title>
 <meta name="description" content="Reps 101: manuale in 12 capitoli per chi non ha mai comprato reps. Dove si guarda, come si cerca un seller, come si usa un agente, come si legge un QC, spedizione e dogana. In italiano.">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14120E">
 <meta name="author" content="Reps 101">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2317150F'/%3E%3Ctext x='14.5' y='22.5' font-size='17' fill='%23F5F1E8' font-family='Georgia,serif' text-anchor='middle'%3ER%3C/text%3E%3Ccircle cx='25' cy='24' r='3' fill='%238C2E22'/%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("reps101-tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <style>
 /* ==========================================================================
    Reps 101 — Tutorial · foglio di stile unico (inline)
-   Palette: avorio #F5F1E8 · inchiostro #17150F · bordeaux #8C2E22 ·
-            oliva #5C6C49 · oro #A9823F · sabbia #E3DDD0
-   Stessa palette e gli stessi font della board principianti.
+   Tema chiaro (storico): avorio #F5F1E8 · inchiostro #17150F · bordeaux #8C2E22 ·
+   oliva #5C6C49 · oro #A9823F · sabbia #E3DDD0.
+   Tema scuro (default): fondo #14120E · superfici #1B1914 / #201D18 · testo #F2EDE2.
+   Tutti i colori passano da variabili: :root = chiaro, :root[data-theme="dark"] = scuro.
    ========================================================================== */
 :root{
+  color-scheme:light;
   --paper:#F5F1E8;
   --paper-2:#FBF8F1;
   --sand:#E3DDD0;
@@ -25,6 +29,8 @@
   --muted:#5F594B;
   --line:rgba(23,21,15,.14);
   --line-2:rgba(23,21,15,.28);
+  --line-3:rgba(23,21,15,.16);
+  --line-4:rgba(23,21,15,.18);
   --bordeaux:#8C2E22;
   --bordeaux-d:#6F2319;
   --olive:#5C6C49;
@@ -32,6 +38,9 @@
   --gold:#A9823F;
   --gold-d:#7C5E26;
   --gold-l:#C9A25C;
+  --gold-lift:#E6C98F;
+  --on-fill:#FBF8F1;
+  --on-olive:#F7F6EE;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
   --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
@@ -39,7 +48,168 @@
   --pad:clamp(20px,4vw,36px);
   --mast-h:60px;
   --ease:cubic-bezier(.2,.7,.2,1);
+  --dur:.18s;
   --shadow:0 24px 44px -30px rgba(23,21,15,.5);
+  --shadow-lift:0 16px 28px -24px rgba(23,21,15,.7);
+  --shadow-toc:0 24px 34px -26px rgba(23,21,15,.55);
+  --shadow-btn:0 10px 20px -14px rgba(23,21,15,.55);
+  --mast-bg:rgba(245,241,232,.94);
+  --hover-bg:#FDFAF3;
+  --sel-bg:#E7D2B4;
+  --pbar-bg:rgba(23,21,15,.07);
+  --code-bg:rgba(23,21,15,.07);
+  --code-fg:#F3EEE2;
+  --inv-bg:#17150F;
+  --inv-fg:#F5F1E8;
+  --inv-soft:rgba(245,241,232,.82);
+  --inv-dim:rgba(245,241,232,.6);
+  --inv-muted:rgba(245,241,232,.55);
+  --inv-line:rgba(245,241,232,.14);
+  --inv-item:rgba(245,241,232,.18);
+  --inv-tint:rgba(245,241,232,.07);
+  --warn-bg:#F9EFEA;
+  --note-bg:#F0EFE4;
+  --gl-bg:#EEF0E3;
+  --gl-line:rgba(92,108,73,.45);
+  --rl-bg:#F8ECE7;
+  --rl-line:rgba(140,46,34,.4);
+  --ck-box:#FFFDF8;
+  --tag-bg:#EAD9B8;
+  --tag-fg:#5E4718;
+  --link-line:rgba(140,46,34,.45);
+  --underline:rgba(23,21,15,.32);
+  --focus:var(--bordeaux);
+  --focus-on-inv:var(--gold-l);
+  --focus-gold:rgba(169,130,63,.22);
+  --tint-ink-a:rgba(23,21,15,.03);
+  --tint-ink-b:rgba(23,21,15,.04);
+  --tint-ink-c:rgba(23,21,15,.06);
+  --tint-borde-a:rgba(140,46,34,.05);
+  --tint-borde-b:rgba(140,46,34,.04);
+  --tint-borde-c:rgba(140,46,34,.1);
+  --tint-borde-d:rgba(140,46,34,.06);
+  --tint-borde-line:rgba(140,46,34,.35);
+  --chip-on-bg:#17150F;
+  --chip-on-fg:#F5F1E8;
+  --cta-ic-bg:rgba(251,248,241,.18);
+  /* illustrazioni SVG inline: stessi valori del disegno originale */
+  --sv-ink:#17150F;
+  --sv-paper:#FBF8F1;
+  --sv-frame:#EFE9DC;
+  --sv-cell:#E9E2D3;
+  --sv-cloth:#DCD2BC;
+  --sv-kraft-1:#F0E6CF;
+  --sv-kraft-2:#D9C9A5;
+  --sv-kraft-3:#E7D9BE;
+  --sv-stamp:#F8F1E7;
+  --sv-g1:#E6DECB;
+  --sv-g2:#EAE2D0;
+  --sv-g3:#EDE6D6;
+  --sv-red:#8C2E22;
+  --sv-red-d:#6F2319;
+  --sv-olive:#5C6C49;
+  --sv-gold:#C9A25C;
+  --sv-gold-d:#A9823F;
+  --sv-amber:#7C5E26;
+  --sv-pin:#7C5E26;
+  --sv-muted:#5F594B;
+  --sv-ink-2:#2B271E;
+  --sv-on-ink:#F5F1E8;
+  --sv-on-acc:#FBF8F1;
+  --sv-on-olive:#F7F6EE;
+  --sv-on-red:#FBF6EC;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#14120E;
+  --paper-2:#1B1914;
+  --sand:#26221A;
+  --sand-2:#201D18;
+  --ink:#F2EDE2;
+  --ink-2:#DDD6C8;
+  --muted:#A9A294;
+  --line:rgba(242,237,226,.14);
+  --line-2:rgba(242,237,226,.28);
+  --line-3:rgba(242,237,226,.16);
+  --line-4:rgba(242,237,226,.18);
+  --bordeaux:#D0705A;
+  --bordeaux-d:#E89078;
+  --olive:#8FA377;
+  --olive-d:#A9BC8D;
+  --gold:#C9A25C;
+  --gold-d:#D4AE68;
+  --gold-l:#E0BE7E;
+  --gold-lift:#F0D49A;
+  --on-fill:#14120E;
+  --on-olive:#14120E;
+  --shadow:0 24px 44px -30px rgba(0,0,0,.85);
+  --shadow-lift:0 16px 28px -24px rgba(0,0,0,.9);
+  --shadow-toc:0 24px 34px -26px rgba(0,0,0,.9);
+  --shadow-btn:0 10px 20px -14px rgba(0,0,0,.8);
+  --mast-bg:rgba(20,18,14,.92);
+  --hover-bg:#221F18;
+  --sel-bg:#57441F;
+  --pbar-bg:rgba(242,237,226,.1);
+  --code-bg:rgba(242,237,226,.1);
+  --code-fg:#F2EDE2;
+  --inv-bg:#0E0D0B;
+  --inv-fg:#F2EDE2;
+  --inv-soft:rgba(242,237,226,.84);
+  --inv-dim:rgba(242,237,226,.68);
+  --inv-muted:rgba(242,237,226,.6);
+  --inv-line:rgba(242,237,226,.12);
+  --inv-item:rgba(242,237,226,.2);
+  --inv-tint:rgba(242,237,226,.08);
+  --warn-bg:#241B16;
+  --note-bg:#1C2117;
+  --gl-bg:#1E2317;
+  --gl-line:rgba(143,163,119,.5);
+  --rl-bg:#271914;
+  --rl-line:rgba(208,112,90,.45);
+  --ck-box:#17150F;
+  --tag-bg:#3D3115;
+  --tag-fg:#E3C27E;
+  --link-line:rgba(208,112,90,.6);
+  --underline:rgba(242,237,226,.38);
+  --focus:var(--gold-l);
+  --focus-on-inv:var(--gold-l);
+  --focus-gold:rgba(201,162,92,.35);
+  --tint-ink-a:rgba(242,237,226,.05);
+  --tint-ink-b:rgba(242,237,226,.07);
+  --tint-ink-c:rgba(242,237,226,.1);
+  --tint-borde-a:rgba(208,112,90,.13);
+  --tint-borde-b:rgba(208,112,90,.1);
+  --tint-borde-c:rgba(208,112,90,.2);
+  --tint-borde-d:rgba(208,112,90,.14);
+  --tint-borde-line:rgba(208,112,90,.5);
+  --chip-on-bg:#F2EDE2;
+  --chip-on-fg:#14120E;
+  --cta-ic-bg:rgba(20,18,14,.16);
+  --sv-ink:#F2EDE2;
+  --sv-paper:#221F19;
+  --sv-frame:#191712;
+  --sv-cell:#2E2A20;
+  --sv-cloth:#463F2E;
+  --sv-kraft-1:#3B3222;
+  --sv-kraft-2:#2E2718;
+  --sv-kraft-3:#463A25;
+  --sv-stamp:#211E18;
+  --sv-g1:#3A3427;
+  --sv-g2:#443C2C;
+  --sv-g3:#332E23;
+  --sv-red:#D0705A;
+  --sv-red-d:#E89078;
+  --sv-olive:#8FA377;
+  --sv-gold:#C9A25C;
+  --sv-gold-d:#C9A25C;
+  --sv-amber:#D4AE68;
+  --sv-pin:#D4AE68;
+  --sv-muted:#A9A294;
+  --sv-ink-2:#CFC8BA;
+  --sv-on-ink:#14120E;
+  --sv-on-acc:#14120E;
+  --sv-on-olive:#14120E;
+  --sv-on-red:#14120E;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -50,19 +220,26 @@ body{
   background:var(--paper);color:var(--ink);font-family:var(--sans);
   font-size:16px;line-height:1.6;font-weight:400;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  transition:background-color .2s ease,color .2s ease;
 }
 img,svg{display:block;max-width:100%}
 h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 ul,ol{padding:0}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
-::selection{background:#E7D2B4;color:var(--ink)}
-:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+::selection{background:var(--sel-bg);color:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.legal :focus-visible,.foot :focus-visible{outline-color:var(--focus-on-inv)}
 
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:absolute;left:16px;top:-70px;z-index:200;background:var(--ink);color:var(--paper);padding:12px 16px;border-radius:3px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-decoration:none;transition:top .2s ease;min-height:44px;display:inline-flex;align-items:center}
+.skip{position:absolute;left:16px;top:-70px;z-index:200;background:var(--inv-bg);color:var(--inv-fg);padding:12px 16px;border-radius:3px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-decoration:none;transition:top .2s ease;min-height:44px;display:inline-flex;align-items:center}
 .skip:focus{top:14px}
+
+/* ---------- interattivi: transizioni comuni (sobrie, 0.18s) ---------- */
+a,button,summary,.qstep-a,.qact,.lcard,.toc a,.toc-g > summary,.term summary,.faq summary,.fold > summary,.vchip,.vlink,.theme-btn{
+  transition-timing-function:ease;
+}
 
 .eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);line-height:1.5}
 .eyebrow::before{content:"";flex:0 0 auto;width:24px;height:1px;background:currentColor;opacity:.65}
@@ -71,24 +248,36 @@ button,input{font:inherit;color:inherit}
 .ic-ext{width:11px;height:11px;flex:0 0 auto}
 
 /* ---------- barra di lettura ---------- */
-#pbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:110;background:rgba(23,21,15,.07);pointer-events:none}
+#pbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:110;background:var(--pbar-bg);pointer-events:none}
 #pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bordeaux),var(--gold))}
 
 /* ---------- testata ---------- */
-.mast{position:sticky;top:0;z-index:80;background:rgba(245,241,232,.94);-webkit-backdrop-filter:saturate(1.08) blur(10px);backdrop-filter:saturate(1.08) blur(10px);border-bottom:1px solid var(--line)}
+.mast{position:sticky;top:0;z-index:80;background:var(--mast-bg);-webkit-backdrop-filter:saturate(1.08) blur(10px);backdrop-filter:saturate(1.08) blur(10px);border-bottom:1px solid var(--line);transition:background-color .2s ease,border-color .2s ease}
 .mast-in{display:flex;align-items:center;gap:10px;min-height:var(--mast-h);padding-top:4px}
-.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:20px;letter-spacing:-.01em;line-height:1;padding:6px 0;white-space:nowrap}
-.brand svg{width:28px;height:28px;flex:0 0 auto}
-.mast-mark{font-family:var(--serif);fill:#F5F1E8}
+.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:20px;letter-spacing:-.01em;line-height:1;padding:6px 0;white-space:nowrap;border-radius:4px;transition:color .18s ease}
+.brand svg{width:28px;height:28px;flex:0 0 auto;transition:transform .18s var(--ease)}
+.brand:hover{color:var(--bordeaux)}
+.brand:hover svg{transform:rotate(-3deg) scale(1.04)}
+.mast-mark{font-family:var(--serif);fill:var(--paper)}
 .mast-sep{color:var(--line-2);font-family:var(--mono);font-size:13px}
 .mast-cur{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.mast-right{margin-left:auto;display:flex;align-items:center;gap:2px 16px}
+.mast-right{margin-left:auto;display:flex;align-items:center;gap:2px 10px}
 .mast-pos{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.mast-nav a{display:inline-flex;align-items:center;gap:.38em;min-height:44px;padding:0 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);text-decoration:none}
-.mast-nav a:hover{color:var(--bordeaux)}
+.mast-nav a{display:inline-flex;align-items:center;gap:.38em;min-height:44px;padding:0 10px;border:1px solid transparent;border-radius:999px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;transition:color .18s ease,border-color .18s ease,background-color .18s ease}
+.mast-nav a:hover{color:var(--bordeaux);border-color:var(--tint-borde-line);background:var(--tint-borde-b)}
+.mast-nav a:active{background:var(--tint-borde-a)}
 .mast-nav a{white-space:nowrap}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 auto;border:1px solid var(--line-2);border-radius:50%;background:transparent;color:var(--ink-2);cursor:pointer;transition:color .18s ease,border-color .18s ease,background-color .18s ease,transform .18s var(--ease)}
+.theme-btn svg{width:18px;height:18px}
+.theme-btn .ic-sun{display:none}
+:root[data-theme="light"] .theme-btn .ic-sun{display:block}
+:root[data-theme="light"] .theme-btn .ic-moon{display:none}
+.theme-btn[aria-pressed="true"]{color:var(--gold-l);border-color:var(--line-2)}
+.theme-btn:hover{color:var(--bordeaux);border-color:var(--bordeaux);background:var(--tint-borde-b);transform:translateY(-1px)}
+.theme-btn:active{transform:translateY(0) scale(.96)}
 @media (max-width:700px){ .mast-x{display:none} }
 @media (max-width:820px){ .mast-pos{display:none} }
+@media (max-width:400px){ .mast-in{gap:8px} .mast-cur{font-size:9.5px;letter-spacing:.1em} }
 
 /* ---------- reveal ---------- */
 html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .68s var(--ease) var(--d,0ms),transform .68s var(--ease) var(--d,0ms)}
@@ -108,6 +297,16 @@ h1 em{display:block;font-style:italic;color:var(--bordeaux);letter-spacing:-.018
 .stat:first-child{padding-left:0;border-left:0}
 .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.8vw,38px);line-height:.95;letter-spacing:-.02em;color:var(--ink)}
 .stat span{display:block;margin-top:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);line-height:1.45;white-space:nowrap}
+
+/* CTA "salta la lettura": alternativa visibile alla lettura */
+.hero-cta{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin:16px 0 0}
+.hero-skip{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px 0 8px;border:1px solid var(--bordeaux);border-radius:999px;background:var(--bordeaux);color:var(--on-fill);font-family:var(--sans);font-size:15.5px;font-weight:600;letter-spacing:.002em;line-height:1.2;text-decoration:none;box-shadow:var(--shadow-btn);transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s var(--ease),box-shadow .18s ease}
+.hero-skip-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--cta-ic-bg);flex:0 0 auto;transition:transform .18s var(--ease)}
+.hero-skip-ic svg{width:13px;height:13px;margin-left:1px}
+.hero-skip:hover{background:var(--bordeaux-d);border-color:var(--bordeaux-d);transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.hero-skip:hover .hero-skip-ic{transform:scale(1.06)}
+.hero-skip:active{transform:translateY(0);box-shadow:none}
+.hero-cta-note{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;line-height:1.6;color:var(--muted)}
 .hero-art-wrap{width:100%;max-width:410px;margin:0 auto}
 .hero-art{width:100%;height:auto}
 @media (min-width:900px){
@@ -119,6 +318,9 @@ h1 em{display:block;font-style:italic;color:var(--bordeaux);letter-spacing:-.018
   .stat{min-width:0;padding:12px 10px 2px 10px}
   .stat:first-child{padding-left:0}
   .stat span{white-space:normal;font-size:9px;letter-spacing:.08em}
+  .hero-cta{gap:8px}
+  .hero-skip{font-size:15px;min-height:50px;padding-right:18px}
+  .hero-cta-note{max-width:none}
 }
 @media (max-width:560px){
   h1{font-size:clamp(32px,8.8vw,38px)}
@@ -127,19 +329,21 @@ h1 em{display:block;font-style:italic;color:var(--bordeaux);letter-spacing:-.018
 /* ==========================================================================
    Percorso rapido — prima fascia sotto la copertina
    ========================================================================== */
-.quick{background:var(--paper-2);border-bottom:1px solid var(--line);padding-top:clamp(14px,1.8vw,22px);padding-bottom:clamp(14px,1.6vw,20px);scroll-margin-top:calc(var(--mast-h) + 4px)}
+.quick{background:var(--paper-2);border-bottom:1px solid var(--line);padding-top:clamp(14px,1.8vw,22px);padding-bottom:clamp(14px,1.6vw,20px);scroll-margin-top:calc(var(--mast-h) + 4px);transition:background-color .2s ease,border-color .2s ease}
 .quick-head{display:block}
 .quick-h{margin:8px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.7vw,36px);line-height:1.02;letter-spacing:-.018em;color:var(--ink)}
 .quick-h em{font-style:italic;color:var(--bordeaux)}
 .quick-sub{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
 .qsteps{list-style:none;display:grid;gap:8px;margin-top:14px}
 .qstep{min-width:0}
-.qstep-a{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start;height:100%;min-height:44px;padding:12px 15px 11px;border:1px solid rgba(23,21,15,.18);border-radius:6px;background:var(--paper);text-decoration:none;transition:border-color .2s ease,background .2s ease,transform .2s var(--ease),box-shadow .2s ease}
-.qstep-a:hover{border-color:var(--bordeaux);background:#FDFAF3;transform:translateY(-2px);box-shadow:0 16px 28px -24px rgba(23,21,15,.7)}
+.qstep-a{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start;height:100%;min-height:44px;padding:12px 15px 11px;border:1px solid var(--line-4);border-radius:6px;background:var(--paper);text-decoration:none;transition:border-color .18s ease,background-color .18s ease,transform .18s var(--ease),box-shadow .18s ease}
+.qstep-a:hover{border-color:var(--bordeaux);background:var(--hover-bg);transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.qstep-a:active{transform:translateY(0);box-shadow:none}
+.qstep-a:hover .qstep-go{color:var(--bordeaux-d);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 .qstep-n{grid-row:1 / span 3;font-family:var(--serif);font-size:clamp(30px,3.1vw,44px);line-height:.84;letter-spacing:-.03em;color:var(--bordeaux)}
 .qstep-t{font-family:var(--serif);font-size:clamp(19px,1.45vw,22px);line-height:1.12;letter-spacing:-.005em;color:var(--ink)}
 .qstep-d{margin-top:4px;font-size:13.9px;line-height:1.45;color:var(--muted);max-width:36ch}
-.qstep-go{margin-top:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--bordeaux);line-height:1.5}
+.qstep-go{margin-top:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--bordeaux);line-height:1.5;transition:color .18s ease}
 @media (min-width:1000px){
   .qsteps{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
   .qstep-a{display:flex;flex-direction:column;padding:13px 16px 11px}
@@ -150,15 +354,18 @@ h1 em{display:block;font-style:italic;color:var(--bordeaux);letter-spacing:-.018
 .qacts-lab{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.5}
 .qacts-list{list-style:none;display:grid;gap:8px;margin-top:8px}
 @media (min-width:900px){ .qacts-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px} }
-.qact{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:9px 14px;border:1px solid var(--line);border-radius:5px;background:var(--paper);text-decoration:none;transition:border-color .2s ease,background .2s ease}
-.qact:hover{border-color:var(--bordeaux);background:#FDFAF3}
+.qact{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:9px 14px;border:1px solid var(--line-2);border-radius:6px;background:var(--paper);text-decoration:none;transition:border-color .18s ease,background-color .18s ease,transform .18s var(--ease),box-shadow .18s ease}
+.qact:hover{border-color:var(--bordeaux);background:var(--hover-bg);transform:translateY(-1px);box-shadow:var(--shadow-btn)}
+.qact:active{transform:translateY(0);box-shadow:none}
 .qact-n{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gold-d)}
-.qact-t{display:block;font-family:var(--serif);font-size:18px;line-height:1.16;color:var(--ink)}
+.qact-t{display:block;font-family:var(--serif);font-size:18px;line-height:1.16;color:var(--ink);transition:color .18s ease}
+.qact:hover .qact-t{color:var(--bordeaux-d)}
 .qact-d{display:block;margin-top:2px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;line-height:1.5;color:var(--muted);text-transform:uppercase}
-.qact .chev{color:var(--bordeaux);transform:rotate(-90deg)}
+.qact .chev{color:var(--bordeaux);transform:rotate(-90deg);transition:transform .18s var(--ease),color .18s ease}
+.qact:hover .chev{transform:rotate(-90deg) translateY(-2px);color:var(--bordeaux-d)}
 @media (prefers-reduced-motion:reduce){
-  .qstep-a,.qact{transition:none}
-  .qstep-a:hover{transform:none}
+  .qstep-a,.qact,.hero-skip,.theme-btn,.brand svg,.qact .chev{transition:none}
+  .qstep-a:hover,.qact:hover,.hero-skip:hover,.theme-btn:hover{transform:none}
 }
 
 /* classi per il testo dentro gli SVG */
@@ -177,22 +384,24 @@ h1 em{display:block;font-style:italic;color:var(--bordeaux);letter-spacing:-.018
 }
 .toc-in{position:sticky;top:calc(var(--mast-h) + 20px);max-height:calc(100vh - var(--mast-h) - 40px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
 .toc-lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line-2);margin-bottom:8px}
-.toc a{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:baseline;min-height:44px;padding:8px 8px 8px 10px;border-left:2px solid transparent;text-decoration:none;font-size:13.5px;line-height:1.28;color:var(--ink-2);transition:color .2s ease,border-color .2s ease,background .2s ease}
-.toc a b{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.05em;color:var(--muted)}
-.toc a:hover{color:var(--bordeaux);background:rgba(23,21,15,.03)}
-.toc a.is-act{border-left-color:var(--bordeaux);background:rgba(140,46,34,.06);color:var(--bordeaux);font-weight:600}
+.toc a{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:baseline;min-height:44px;padding:8px 8px 8px 10px;border-left:2px solid transparent;border-radius:0 4px 4px 0;text-decoration:none;font-size:13.5px;line-height:1.28;color:var(--ink-2);transition:color .18s ease,border-color .18s ease,background-color .18s ease}
+.toc a b{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.05em;color:var(--muted);transition:color .18s ease}
+.toc a:hover{color:var(--bordeaux);border-left-color:var(--tint-borde-line);background:var(--tint-ink-a)}
+.toc a.is-act{border-left-color:var(--bordeaux);background:var(--tint-borde-d);color:var(--bordeaux);font-weight:600}
 .toc a.is-act b{color:var(--bordeaux)}
 
 /* indice a gruppi (desktop) */
-.toc .toc-q{display:block;min-height:44px;margin:0 0 10px;padding:10px 12px;border:1px solid rgba(140,46,34,.35);border-radius:5px;background:rgba(140,46,34,.05);text-decoration:none;transition:background .2s ease,border-color .2s ease}
-.toc .toc-q:hover{border-color:var(--bordeaux);background:rgba(140,46,34,.1)}
+.toc .toc-q{display:block;min-height:44px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--tint-borde-line);border-radius:6px;background:var(--tint-borde-a);text-decoration:none;transition:background-color .18s ease,border-color .18s ease,transform .18s var(--ease),box-shadow .18s ease}
+.toc .toc-q:hover{border-color:var(--bordeaux);background:var(--tint-borde-c);transform:translateY(-1px);box-shadow:var(--shadow-btn)}
+.toc .toc-q:active{transform:translateY(0);box-shadow:none}
 .toc .toc-q-k{display:block;font-family:var(--serif);font-size:16.5px;line-height:1.12;color:var(--bordeaux)}
 .toc .toc-q-s{display:block;margin-top:3px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.4}
 .toc-groups{border-top:1px solid var(--line-2)}
 .toc-g{border-bottom:1px solid var(--line)}
-.toc-g > summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:8px 6px 8px 10px;cursor:pointer;list-style:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);line-height:1.4}
+.toc-g > summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:8px 6px 8px 10px;border-radius:5px;cursor:pointer;list-style:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);line-height:1.4;transition:color .18s ease,background-color .18s ease}
 .toc-g > summary::-webkit-details-marker{display:none}
-.toc-g > summary:hover{color:var(--bordeaux)}
+.toc-g > summary:hover{color:var(--bordeaux);background:var(--tint-ink-a)}
+.toc-g > summary:hover .chev{color:var(--bordeaux)}
 .toc-g-t{min-width:0}
 .toc-g-n{margin-left:auto;font-size:9px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
 .toc-g > summary .chev{width:12px;height:12px}
@@ -200,18 +409,21 @@ h1 em{display:block;font-style:italic;color:var(--bordeaux);letter-spacing:-.018
 .toc-g:not([open]) > summary{padding-bottom:8px}
 
 /* indice mobile */
-.toc-m{display:block;position:sticky;top:var(--mast-h);z-index:60;background:var(--paper);border-bottom:1px solid var(--line)}
-.toc-m[open]{box-shadow:0 24px 34px -26px rgba(23,21,15,.55)}
-.toc-m summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+.toc-m{display:block;position:sticky;top:var(--mast-h);z-index:60;background:var(--paper);border-bottom:1px solid var(--line);transition:background-color .2s ease}
+.toc-m[open]{box-shadow:var(--shadow-toc)}
+.toc-m summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2);transition:color .18s ease}
 .toc-m summary::-webkit-details-marker{display:none}
+.toc-m summary:hover{color:var(--bordeaux)}
+.toc-m summary:hover .chev{color:var(--bordeaux)}
 .toc-m summary .toc-m-n{margin-left:auto;color:var(--muted)}
 .toc-m summary .chev{color:var(--ink-2)}
 .toc-m-list{max-height:min(60vh,520px);overflow-y:auto;padding:4px 0 12px;border-top:1px solid var(--line);background:var(--paper)}
-.toc-m a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:baseline;min-height:44px;padding:10px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-size:14.5px;color:var(--ink-2)}
+.toc-m a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:baseline;min-height:44px;padding:10px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-size:14.5px;color:var(--ink-2);transition:color .18s ease,background-color .18s ease}
+.toc-m a:hover{color:var(--bordeaux);background:var(--tint-ink-a)}
 .toc-m a b{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--muted)}
 .toc-m a.is-act{color:var(--bordeaux);font-weight:600}
 /* indice mobile: stessa struttura a gruppi */
-.toc-m .toc-q{display:block;margin:8px 0 10px;padding:12px 14px;border:1px solid rgba(140,46,34,.35);border-radius:5px;background:rgba(140,46,34,.05);text-decoration:none}
+.toc-m .toc-q{display:block;margin:8px 0 10px;padding:12px 14px;border:1px solid var(--tint-borde-line);border-radius:6px;background:var(--tint-borde-a);text-decoration:none}
 .toc-m .toc-q-k{display:block;font-family:var(--serif);font-size:18px;line-height:1.14;color:var(--bordeaux)}
 .toc-m .toc-q-s{display:block;margin-top:3px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .toc-m .toc-g{border-top:1px solid var(--line-2);border-bottom:0}
@@ -220,12 +432,14 @@ h1 em{display:block;font-style:italic;color:var(--bordeaux);letter-spacing:-.018
 .toc-m .toc-g-t{min-width:0}
 .toc-m .toc-g-n{margin-left:auto;font-size:9.5px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
 .toc-m .toc-g > summary .chev{width:13px;height:13px}
-.toc-m .toc-g-l a{padding-left:12px;background:rgba(23,21,15,.025)}
+.toc-m .toc-g-l a{padding-left:12px;background:var(--tint-ink-a)}
 .toc-m .toc-g-l a:last-child{border-bottom:0}
 @media (min-width:1080px){ .toc-m{display:none} }
 
 /* ---------- capitolo ---------- */
 .chap{border-top:1px solid var(--line);padding-top:clamp(44px,5.2vw,80px);padding-bottom:clamp(42px,5vw,68px);scroll-margin-top:calc(var(--mast-h) + 12px)}
+/* su mobile l'indice resta agganciato sotto la testata: lascialo spazio sotto */
+@media (max-width:1079px){ .chap{scroll-margin-top:calc(var(--mast-h) + 50px + 10px)} }
 .doc-main > .chap:first-of-type{border-top:0;padding-top:clamp(34px,4vw,54px)}
 .chap-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,2vw,26px);align-items:start}
 .chap-no{font-family:var(--serif);font-style:italic;font-size:clamp(42px,5.6vw,74px);line-height:.8;letter-spacing:-.04em;color:var(--gold);padding-top:3px;user-select:none}
@@ -234,19 +448,21 @@ h1 em{display:block;font-style:italic;color:var(--bordeaux);letter-spacing:-.018
 .chap-body h2{margin:12px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.3vw,52px);line-height:1;letter-spacing:-.02em;color:var(--ink)}
 .lede{margin:15px 0 0;max-width:60ch;font-size:clamp(16.5px,1.35vw,19px);line-height:1.5;color:var(--ink-2)}
 
-.copy-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:transparent;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:color .2s ease,border-color .2s ease,background .2s ease}
+.copy-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:color .18s ease,border-color .18s ease,background-color .18s ease,transform .18s var(--ease),box-shadow .18s ease}
 .copy-btn svg{width:13px;height:13px;flex:0 0 auto}
-.copy-btn:hover{color:var(--bordeaux);border-color:var(--bordeaux);background:rgba(140,46,34,.04)}
-.copy-btn.act{color:var(--olive-d);border-color:var(--olive)}
+.copy-btn:hover{color:var(--bordeaux);border-color:var(--bordeaux);background:var(--tint-borde-b);transform:translateY(-1px);box-shadow:var(--shadow-btn)}
+.copy-btn:active{transform:translateY(0);box-shadow:none}
+.copy-btn.act{color:var(--olive-d);border-color:var(--olive);background:var(--note-bg)}
 
 /* ---------- blocchi ---------- */
 .chap-blocks > .blk{margin-top:clamp(20px,2.4vw,28px)}
 .chap-blocks > .blk:first-child{margin-top:clamp(26px,3vw,36px)}
 .blk p{font-size:15.8px;line-height:1.66;color:var(--ink-2);max-width:68ch}
 .blk p + p{margin-top:12px}
-.blk p code,.co-tx code,.ck-note code{font-family:var(--mono);font-size:.86em;letter-spacing:0;background:rgba(23,21,15,.07);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
-.blk p a,.lede a,.card a,.step a,.terms a,.faq a{color:var(--bordeaux);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
-.blk p a:hover{color:var(--bordeaux-d)}
+.blk p code,.co-tx code,.ck-note code{font-family:var(--mono);font-size:.86em;letter-spacing:0;background:var(--code-bg);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+/* link nel testo: sottolineatura staccata, spessore che cresce su hover */
+.blk p a,.lede a,.card a,.step a,.terms a,.faq a,.callout .co-tx a,.step p a,.term-b p a,.faq-b p a,.blk > h3 a{color:var(--bordeaux);text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1.5px;text-underline-offset:3px;border-radius:2px;transition:color .18s ease,text-decoration-color .18s ease,text-decoration-thickness .18s ease}
+.blk p a:hover,.lede a:hover,.card a:hover,.step a:hover,.terms a:hover,.faq a:hover,.callout .co-tx a:hover,.step p a:hover,.term-b p a:hover,.faq-b p a:hover,.blk > h3 a:hover{color:var(--bordeaux-d);text-decoration-color:currentColor;text-decoration-thickness:2.5px}
 .blk > h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.3vw,30px);line-height:1.12;letter-spacing:-.01em;color:var(--ink);max-width:44ch}
 .blk-title{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
 .blk-title::after{content:"";flex:1;height:1px;background:var(--line);min-width:20px}
@@ -256,11 +472,9 @@ h1 em{display:block;font-style:italic;color:var(--bordeaux);letter-spacing:-.018
 .callout .co-lab{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin-bottom:6px;line-height:1.5}
 .callout .co-tx{font-size:15.2px;line-height:1.62;color:var(--ink-2);max-width:74ch}
 .callout .co-tx strong{color:var(--ink)}
-.callout .co-tx a{color:var(--bordeaux);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
-.callout .co-tx a:hover{color:var(--bordeaux-d)}
-.callout.warn{border-left-color:var(--bordeaux);background:#F9EFEA}
+.callout.warn{border-left-color:var(--bordeaux);background:var(--warn-bg)}
 .callout.warn .co-lab{color:var(--bordeaux-d)}
-.callout.note{border-left-color:var(--olive);background:#F0EFE4}
+.callout.note{border-left-color:var(--olive);background:var(--note-bg)}
 .callout.note .co-lab{color:var(--olive-d)}
 
 /* steps */
@@ -272,7 +486,6 @@ h1 em{display:block;font-style:italic;color:var(--bordeaux);letter-spacing:-.018
 .step-h{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.75vw,25px);line-height:1.15;letter-spacing:-.005em;color:var(--ink)}
 .step-tag{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.5}
 .step p{margin:6px 0 0;font-size:15.3px;line-height:1.62;color:var(--ink-2);max-width:67ch}
-.step p a{color:var(--bordeaux);text-decoration:underline;text-underline-offset:2px}
 .steps-x .step::before{color:var(--bordeaux)}
 @media (max-width:560px){
   .step{grid-template-columns:36px minmax(0,1fr);gap:2px 8px}
@@ -284,15 +497,15 @@ h1 em{display:block;font-style:italic;color:var(--bordeaux);letter-spacing:-.018
 .cards.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .cards.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,208px),1fr))}
 .cards.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-.card{display:flex;flex-direction:column;min-width:0;background:var(--paper-2);border:1px solid rgba(23,21,15,.16);border-radius:5px;padding:15px 18px 18px}
+.card{display:flex;flex-direction:column;min-width:0;background:var(--paper-2);border:1px solid var(--line-3);border-radius:6px;padding:15px 18px 18px}
 .card-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);line-height:1.5}
 .card-t{margin:7px 0 7px;font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.55vw,22px);line-height:1.14;letter-spacing:-.005em;color:var(--ink)}
 .card p{font-size:14.6px;line-height:1.55;color:var(--ink-2);max-width:none}
-.card code{font-family:var(--mono);font-size:12px;background:rgba(23,21,15,.06);padding:1px 4px;border-radius:2px;overflow-wrap:anywhere}
-.card.tone-gl{background:#EEF0E3;border-color:rgba(92,108,73,.45)}
+.card code{font-family:var(--mono);font-size:12px;background:var(--tint-ink-c);padding:1px 4px;border-radius:2px;overflow-wrap:anywhere}
+.card.tone-gl{background:var(--gl-bg);border-color:var(--gl-line)}
 .card.tone-gl .card-k{color:var(--olive-d)}
 .card.tone-gl .card-t{color:var(--olive-d)}
-.card.tone-rl{background:#F8ECE7;border-color:rgba(140,46,34,.4)}
+.card.tone-rl{background:var(--rl-bg);border-color:var(--rl-line)}
 .card.tone-rl .card-k,.card.tone-rl .card-t{color:var(--bordeaux-d)}
 
 /* tabella */
@@ -303,18 +516,21 @@ thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-trans
 tbody th{font-family:var(--serif);font-weight:400;font-size:18.5px;line-height:1.15;text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top;color:var(--ink)}
 tbody td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);line-height:1.5}
 tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
-.tbl-hint{display:none;margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line-2);border-radius:4px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1.7;color:var(--bordeaux-d);background:rgba(140,46,34,.045)}
+.tbl-hint{display:none;margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line-2);border-radius:4px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1.7;color:var(--bordeaux-d);background:var(--tint-borde-b)}
 @media (max-width:760px){ .tbl-hint{display:block} }
 
 /* ---------- dettagli collassati (il "di piu'") ---------- */
-.fold{margin-top:clamp(20px,2.4vw,28px);border:1px solid var(--line);border-radius:6px;background:var(--paper-2)}
-.fold > summary{display:flex;align-items:center;gap:4px 12px;min-height:56px;padding:12px 16px;cursor:pointer;list-style:none}
+.fold{margin-top:clamp(20px,2.4vw,28px);border:1px solid var(--line);border-radius:6px;background:var(--paper-2);transition:border-color .18s ease}
+.fold > summary{display:flex;align-items:center;gap:4px 12px;min-height:56px;padding:12px 16px;border-radius:5px;cursor:pointer;list-style:none;transition:background-color .18s ease}
 .fold > summary::-webkit-details-marker{display:none}
+.fold > summary:hover{background:var(--tint-ink-a)}
 .fold > summary:hover .fold-k{color:var(--bordeaux)}
-.fold-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;line-height:1.55;color:var(--ink-2)}
+.fold > summary:hover .chev{color:var(--bordeaux)}
+.fold-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;line-height:1.55;color:var(--ink-2);transition:color .18s ease}
 .fold-s{font-size:13.4px;line-height:1.4;color:var(--muted);min-width:0}
 .fold > summary .chev{margin-left:auto}
-.fold[open] > summary{border-bottom:1px solid var(--line)}
+.fold[open]{border-color:var(--line-2)}
+.fold[open] > summary{border-bottom:1px solid var(--line);border-radius:5px 5px 0 0}
 .fold[open] > .fold-b{animation:detIn .32s var(--ease)}
 .fold-b{padding:2px 16px 18px}
 .fold-b > .blk{margin-top:16px}
@@ -327,23 +543,28 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 /* query */
 .qlist{border-top:1px solid var(--line)}
 .qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line)}
-.qcode{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;background:var(--ink);color:#F3EEE2;padding:10px 13px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.qcode{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;background:var(--inv-bg);color:var(--code-fg);padding:10px 13px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 .qnote{grid-column:1 / -1;font-size:14px;line-height:1.45;color:var(--muted);max-width:66ch}
-.btn-copy{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:3px;background:transparent;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.btn-copy{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;transition:color .18s ease,border-color .18s ease,background-color .18s ease,transform .18s var(--ease),box-shadow .18s ease}
 .btn-copy svg{width:14px;height:14px}
-.btn-copy:hover{color:var(--bordeaux);border-color:var(--bordeaux);background:rgba(140,46,34,.04)}
+.btn-copy:hover{color:var(--bordeaux);border-color:var(--bordeaux);background:var(--tint-borde-b);transform:translateY(-1px);box-shadow:var(--shadow-btn)}
+.btn-copy:active{transform:translateY(0);box-shadow:none}
 
 /* link card */
 .linkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
-.lcard{display:flex;flex-direction:column;gap:5px;min-height:44px;padding:13px 16px;border:1px solid var(--line);border-radius:4px;background:var(--paper-2);text-decoration:none;transition:border-color .2s ease,background .2s ease,transform .2s var(--ease)}
-.lcard:hover{border-color:var(--bordeaux);background:#FDFAF3;transform:translateY(-1px)}
-.lcard-t{font-size:14.2px;line-height:1.38;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.lcard{display:flex;flex-direction:column;gap:5px;min-height:44px;padding:13px 16px;border:1px solid var(--line-2);border-radius:6px;background:var(--paper-2);text-decoration:none;transition:border-color .18s ease,background-color .18s ease,transform .18s var(--ease),box-shadow .18s ease}
+.lcard:hover{border-color:var(--bordeaux);background:var(--hover-bg);transform:translateY(-2px);box-shadow:var(--shadow-btn)}
+.lcard:active{transform:translateY(0);box-shadow:none}
+.lcard:hover .lcard-t{color:var(--bordeaux-d)}
+.lcard:hover .lcard-m .ic-ext{transform:translate(1px,-1px)}
+.lcard-t{font-size:14.2px;line-height:1.38;font-weight:600;color:var(--ink);overflow-wrap:anywhere;transition:color .18s ease}
 .lcard-m{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted);line-height:1.5}
-.tag{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px;background:#EAD9B8;color:#5E4718;margin-left:7px;vertical-align:2px;line-height:1.5}
+.lcard-m .ic-ext{transition:transform .18s var(--ease)}
+.tag{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px;background:var(--tag-bg);color:var(--tag-fg);margin-left:7px;vertical-align:2px;line-height:1.5}
 
 /* figure */
 .fig{margin:0}
-.fig-frame{border:1px solid var(--line);border-radius:6px;background:var(--paper-2);padding:clamp(8px,1.8vw,20px)}
+.fig-frame{border:1px solid var(--line);border-radius:6px;background:var(--paper-2);padding:clamp(8px,1.8vw,20px);transition:background-color .2s ease,border-color .2s ease}
 .fig svg{width:100%;height:auto}
 .figcap{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;line-height:1.7;color:var(--muted);max-width:76ch}
 .flow-h,.qc-d,.rt-d{display:none}
@@ -364,61 +585,74 @@ html.js .fig svg.in .fade{animation:svgFade .55s var(--ease) var(--fi,0ms) forwa
    Video
    ========================================================================== */
 .vfilters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.vchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.vchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s var(--ease),box-shadow .18s ease}
 .vchip .n{font-family:var(--serif);font-size:16px;letter-spacing:0;line-height:1}
-.vchip:hover{border-color:var(--ink);background:rgba(23,21,15,.04)}
-.vchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.vchip:hover{border-color:var(--bordeaux);color:var(--bordeaux);background:var(--tint-borde-b);transform:translateY(-1px)}
+.vchip:active{transform:translateY(0)}
+.vchip[aria-pressed="true"]{background:var(--chip-on-bg);border-color:var(--chip-on-bg);color:var(--chip-on-fg)}
+.vchip[aria-pressed="true"]:hover{background:var(--chip-on-bg);border-color:var(--chip-on-bg);color:var(--chip-on-fg);transform:none}
 .vcount{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,292px),1fr));gap:16px}
-.vcard{display:flex;flex-direction:column;min-width:0;background:var(--paper-2);border:1px solid rgba(23,21,15,.16);border-radius:5px;padding:16px 18px 12px}
+.vcard{display:flex;flex-direction:column;min-width:0;background:var(--paper-2);border:1px solid var(--line-3);border-radius:6px;padding:16px 18px 14px}
 .vtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px}
 .lang{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:2px;line-height:1}
-.lang-it{background:var(--olive);color:#F7F6EE}
+.lang-it{background:var(--olive);color:var(--on-olive)}
 .lang-en{background:transparent;border:1px solid var(--line-2);color:var(--ink-2)}
 .vtopic{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)}
-.vyear{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted)}
+.vdate{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
 .vtitle{margin:0 0 9px;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.17;letter-spacing:-.005em;color:var(--ink);overflow-wrap:anywhere}
 .vwhy{font-size:14.4px;line-height:1.55;color:var(--ink-2);margin:0 0 12px}
-.vmeta{margin:0 0 4px;font-family:var(--mono);font-size:9px;line-height:1.7;letter-spacing:0;color:var(--muted);overflow-wrap:anywhere}
-.vlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:auto;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--bordeaux);text-decoration:none}
-.vlink:hover{text-decoration:underline;text-underline-offset:3px}
+.vmeta{margin:0 0 12px;font-family:var(--mono);font-size:9.5px;line-height:1.75;letter-spacing:0;color:var(--muted);overflow-wrap:anywhere}
+.vmeta span{display:block}
+.vmeta b{font-weight:600;color:var(--ink-2)}
+.vlink{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;min-height:44px;margin-top:auto;padding:0 16px 0 13px;border:1px solid var(--tint-borde-line);border-radius:999px;background:transparent;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--bordeaux);text-decoration:none;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s var(--ease),box-shadow .18s ease}
+.vlink .ic-play{width:11px;height:11px;flex:0 0 auto}
+.vlink .ic-ext{transition:transform .18s var(--ease)}
+.vlink:hover{background:var(--bordeaux);border-color:var(--bordeaux);color:var(--on-fill);transform:translateY(-1px);box-shadow:var(--shadow-btn)}
+.vlink:hover .ic-ext{transform:translate(1px,-1px)}
+.vlink:active{transform:translateY(0);box-shadow:none}
 
 /* ==========================================================================
    Glossario e FAQ
    ========================================================================== */
 .gbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
-.gfilter{flex:1 1 240px;display:flex;align-items:center;gap:9px;min-height:46px;max-width:420px;padding:0 13px;border:1px solid var(--line-2);border-radius:3px;background:var(--paper-2);color:var(--muted);transition:border-color .2s,box-shadow .2s}
+.gfilter{flex:1 1 240px;display:flex;align-items:center;gap:9px;min-height:46px;max-width:420px;padding:0 13px;border:1px solid var(--line-2);border-radius:6px;background:var(--paper-2);color:var(--muted);transition:border-color .18s ease,box-shadow .18s ease}
 .gfilter svg{width:16px;height:16px;flex:0 0 auto}
-.gfilter:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(169,130,63,.22);color:var(--ink)}
+.gfilter:hover{border-color:var(--line-2);color:var(--ink-2)}
+.gfilter:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px var(--focus-gold);color:var(--ink)}
 .gfilter input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;padding:10px 0;font-size:15px;color:var(--ink)}
 .gcount{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.btn-line{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid var(--line-2);border-radius:3px;background:transparent;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
-.btn-line:hover{color:var(--bordeaux);border-color:var(--bordeaux);background:rgba(140,46,34,.04)}
+.btn-line{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;transition:color .18s ease,border-color .18s ease,background-color .18s ease,transform .18s var(--ease),box-shadow .18s ease}
+.btn-line:hover{color:var(--bordeaux);border-color:var(--bordeaux);background:var(--tint-borde-b);transform:translateY(-1px);box-shadow:var(--shadow-btn)}
+.btn-line:active{transform:translateY(0);box-shadow:none}
 .terms,.faqs{border-top:1px solid var(--line)}
 .term,.faq{border-bottom:1px solid var(--line)}
-.term summary,.faq summary{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:10px;align-items:center;min-height:52px;padding:10px 2px;cursor:pointer;list-style:none}
+.term summary,.faq summary{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:10px;align-items:center;min-height:52px;margin:0 -6px;padding:10px 6px 10px 8px;border-radius:5px;cursor:pointer;list-style:none;transition:background-color .18s ease}
 .term summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+.term summary:hover,.faq summary:hover{background:var(--tint-ink-a)}
 .term summary:hover .term-k,.faq summary:hover .faq-q{color:var(--bordeaux)}
-.term-k{font-family:var(--serif);font-size:clamp(19px,1.7vw,22px);line-height:1.2;color:var(--ink)}
+.term summary:hover .chev,.faq summary:hover .chev{color:var(--bordeaux)}
+.term-k{font-family:var(--serif);font-size:clamp(19px,1.7vw,22px);line-height:1.2;color:var(--ink);transition:color .18s ease}
 .term-exp{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:10px;line-height:1.6}
-.chev{width:15px;height:15px;flex:0 0 auto;color:var(--muted);transition:transform .25s var(--ease)}
+.chev{width:15px;height:15px;flex:0 0 auto;color:var(--muted);transition:transform .25s var(--ease),color .18s ease}
 details[open] > summary .chev{transform:rotate(180deg)}
 .term-b,.faq-b{padding:0 2px 18px;max-width:70ch}
 .term-b p,.faq-b p{font-size:15.2px;line-height:1.62;color:var(--ink-2)}
-.term-b p a,.faq-b p a{color:var(--bordeaux);text-decoration:underline;text-underline-offset:2px}
 details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
 @keyframes detIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.faq-q{font-family:var(--serif);font-size:clamp(18.5px,1.6vw,22px);line-height:1.22;color:var(--ink)}
+.faq-q{font-family:var(--serif);font-size:clamp(18.5px,1.6vw,22px);line-height:1.22;color:var(--ink);transition:color .18s ease}
 .gempty{margin:14px 0 0;padding:20px;border:1px dashed var(--line-2);border-radius:4px;font-size:14.5px;color:var(--muted)}
 /* glossario: gli 8 termini base, gli altri dietro un'apertura */
 .term-more{margin-top:16px;border:1px dashed var(--line-2);border-radius:6px;background:var(--paper-2)}
-.term-more > summary{display:flex;align-items:center;gap:6px 12px;min-height:58px;padding:12px 16px;cursor:pointer;list-style:none}
+.term-more > summary{display:flex;align-items:center;gap:6px 12px;min-height:58px;padding:12px 16px;border-radius:5px;cursor:pointer;list-style:none;transition:background-color .18s ease}
 .term-more > summary::-webkit-details-marker{display:none}
-.tm-t{font-family:var(--serif);font-size:clamp(19px,1.8vw,22px);line-height:1.15;color:var(--bordeaux)}
+.term-more > summary:hover{background:var(--tint-ink-a)}
+.tm-t{font-family:var(--serif);font-size:clamp(19px,1.8vw,22px);line-height:1.15;color:var(--bordeaux);transition:color .18s ease}
 .tm-s{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.5}
 .term-more > summary .chev{margin-left:auto}
 .term-more > summary:hover .tm-t{color:var(--bordeaux-d)}
-.term-more[open] > summary{border-bottom:1px solid var(--line)}
+.term-more > summary:hover .chev{color:var(--bordeaux)}
+.term-more[open] > summary{border-bottom:1px solid var(--line);border-radius:5px 5px 0 0}
 .term-more[open] > .terms{animation:detIn .32s var(--ease)}
 .term-more .terms{border-top:0;padding:0 16px 4px}
 .terms-q{margin-bottom:0}
@@ -437,13 +671,15 @@ details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
 .ck-bar i{display:block;height:100%;width:0;background:var(--olive);transition:width .35s var(--ease)}
 .ck-list{list-style:none}
 .ck-item{border-top:1px solid var(--line)}
-.ck-item label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;min-height:48px;padding:12px 0;cursor:pointer;font-size:15.2px;line-height:1.5;color:var(--ink-2)}
-.ck-item input{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:2px 0 0;border:1.5px solid var(--line-2);border-radius:3px;background:#FFFDF8;cursor:pointer;position:relative;flex:0 0 auto;transition:background .18s,border-color .18s}
+.ck-item label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;min-height:48px;padding:12px 0;cursor:pointer;font-size:15.2px;line-height:1.5;color:var(--ink-2);transition:color .18s ease}
+.ck-item label:hover{color:var(--ink)}
+.ck-item label:hover input{border-color:var(--ink)}
+.ck-item input{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:2px 0 0;border:1.5px solid var(--line-2);border-radius:3px;background:var(--ck-box);cursor:pointer;position:relative;flex:0 0 auto;transition:background-color .18s ease,border-color .18s ease}
 .ck-item input:hover{border-color:var(--ink)}
 .ck-item input:checked{background:var(--olive);border-color:var(--olive)}
-.ck-item input:checked::after{content:"";position:absolute;left:6px;top:3px;width:8px;height:4px;border-left:2px solid #F7F6EE;border-bottom:2px solid #F7F6EE;transform:rotate(-45deg)}
+.ck-item input:checked::after{content:"";position:absolute;left:6px;top:3px;width:8px;height:4px;border-left:2px solid var(--on-olive);border-bottom:2px solid var(--on-olive);transform:rotate(-45deg)}
 .ck-item input:checked + span{color:var(--muted)}
-.ck-item input:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.ck-item input:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .ck-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 
 /* ==========================================================================
@@ -457,37 +693,41 @@ details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
 .fold-b > .src-lead{margin-top:14px}
 .src-list{list-style:none}
 .src-list li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;gap:3px}
-.src-list a{display:inline-flex;align-items:center;min-height:44px;font-size:14.4px;line-height:1.4;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(23,21,15,.32);text-underline-offset:3px;overflow-wrap:anywhere}
-.src-list a:hover{color:var(--bordeaux);text-decoration-color:var(--bordeaux)}
+.src-list a{display:inline-flex;align-items:center;min-height:44px;font-size:14.4px;line-height:1.4;color:var(--ink);text-decoration:underline;text-decoration-color:var(--underline);text-decoration-thickness:1.5px;text-underline-offset:3px;border-radius:2px;overflow-wrap:anywhere;transition:color .18s ease,text-decoration-color .18s ease,text-decoration-thickness .18s ease}
+.src-list a:hover{color:var(--bordeaux);text-decoration-color:currentColor;text-decoration-thickness:2.5px}
 .src-note{font-family:var(--mono);font-size:9.5px;line-height:1.55;letter-spacing:.02em;color:var(--muted);overflow-wrap:anywhere}
 
 /* ==========================================================================
-   Avviso legale e piede
+   Avviso legale e piede (blocco scuro in entrambi i temi)
    ========================================================================== */
-.legal{margin-top:clamp(30px,3.6vw,44px);background:var(--ink);color:var(--paper);border-radius:6px;padding:clamp(22px,3.2vw,42px)}
+.legal{margin-top:clamp(30px,3.6vw,44px);background:var(--inv-bg);color:var(--inv-fg);border-radius:6px;padding:clamp(22px,3.2vw,42px)}
 .legal .co-lab{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-l);line-height:1.5}
-.legal h3{margin:8px 0 14px;font-family:var(--serif);font-weight:400;font-size:clamp(25px,3vw,36px);line-height:1.1;letter-spacing:-.01em;color:var(--paper)}
-.legal p{font-size:15.2px;line-height:1.64;color:rgba(245,241,232,.82);max-width:72ch}
+.legal h3{margin:8px 0 14px;font-family:var(--serif);font-weight:400;font-size:clamp(25px,3vw,36px);line-height:1.1;letter-spacing:-.01em;color:var(--inv-fg)}
+.legal p{font-size:15.2px;line-height:1.64;color:var(--inv-soft);max-width:72ch}
 .legal p + p{margin-top:10px}
-.legal .legal-meta{margin-top:18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,241,232,.55)}
+.legal a{color:var(--gold-l);text-decoration:underline;text-decoration-color:var(--inv-item);text-underline-offset:3px;text-decoration-thickness:1.5px;border-radius:2px;transition:color .18s ease,text-decoration-color .18s ease,text-decoration-thickness .18s ease}
+.legal a:hover{color:var(--gold-lift);text-decoration-color:currentColor;text-decoration-thickness:2.5px}
+.legal .legal-meta{margin-top:18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inv-muted)}
 
-.foot{background:var(--ink);color:var(--paper);margin-top:clamp(46px,5.6vw,84px);border-top:1px solid rgba(245,241,232,.14)}
+.foot{background:var(--inv-bg);color:var(--inv-fg);margin-top:clamp(46px,5.6vw,84px);border-top:1px solid var(--inv-line)}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px;padding-top:28px;padding-bottom:30px}
 .foot-brand{display:flex;align-items:center;gap:11px;min-width:0}
 .foot-brand svg{width:30px;height:30px;flex:0 0 auto}
 .foot-brand b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.1;letter-spacing:-.01em}
-.foot-brand span{display:block;margin-top:3px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,241,232,.6)}
-.foot-nav{display:flex;flex-wrap:wrap;gap:2px 18px}
-.foot-nav a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);text-decoration:none}
-.foot-nav a:hover{color:#E6C98F;text-decoration:underline;text-underline-offset:3px}
+.foot-brand span{display:block;margin-top:3px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--inv-dim)}
+.foot-nav{display:flex;flex-wrap:wrap;gap:6px 10px}
+.foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--inv-item);border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;transition:color .18s ease,border-color .18s ease,background-color .18s ease,transform .18s var(--ease)}
+.foot-nav a:hover{color:var(--gold-lift);border-color:var(--gold-l);background:var(--inv-tint);transform:translateY(-1px)}
+.foot-nav a:active{transform:translateY(0)}
 
 /* ---------- toast e torna su ---------- */
-.toast{position:fixed;left:50%;bottom:22px;z-index:130;transform:translate(-50%,14px);max-width:calc(100vw - 32px);padding:12px 18px;border-radius:4px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;line-height:1.5;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--ease)}
+.toast{position:fixed;left:50%;bottom:22px;z-index:130;transform:translate(-50%,14px);max-width:calc(100vw - 32px);padding:12px 18px;border-radius:4px;background:var(--inv-bg);color:var(--inv-fg);border:1px solid var(--inv-item);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;line-height:1.5;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--ease)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.totop{position:fixed;right:clamp(14px,2.6vw,26px);bottom:clamp(14px,2.6vw,26px);z-index:70;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:50%;background:var(--paper-2);color:var(--ink);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s var(--ease),visibility .25s,border-color .2s,color .2s}
+.totop{position:fixed;right:clamp(14px,2.6vw,26px);bottom:clamp(14px,2.6vw,26px);z-index:70;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:50%;background:var(--paper-2);color:var(--ink);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s var(--ease),visibility .25s,border-color .18s ease,color .18s ease,background-color .18s ease}
 .totop svg{width:17px;height:17px}
 .totop.on{opacity:1;visibility:visible;transform:none}
-.totop:hover{border-color:var(--bordeaux);color:var(--bordeaux)}
+.totop:hover{border-color:var(--bordeaux);background:var(--bordeaux);color:var(--on-fill)}
+.totop:active{transform:translateY(0) scale(.96)}
 
 /* ---------- motion ridotto ---------- */
 @media (prefers-reduced-motion:reduce){
@@ -497,6 +737,8 @@ details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
   html.js .fig svg .fade{opacity:1;animation:none!important}
   #pbar i,.ck-bar i,.toast,.totop,.chev,.lcard{transition:none}
   details[open] > .term-b,details[open] > .faq-b,.fold[open] > .fold-b,.term-more[open] > .terms{animation:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .qstep-a:hover,.qact:hover,.hero-skip:hover,.theme-btn:hover,.lcard:hover,.foot-nav a:hover,.copy-btn:hover,.btn-copy:hover,.btn-line:hover,.vchip:hover,.vlink:hover,.toc-q:hover,.brand:hover svg{transform:none}
 }
 </style>
 <meta property="og:title" content="Reps 101 — Tutorial per principianti">
@@ -513,12 +755,13 @@ details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
 
 <header class="mast">
   <div class="wrap mast-in">
-    <a class="brand" href="#c0" aria-label="Reps 101 — torna alla copertina"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="#17150F"/><text x="14.5" y="22.5" text-anchor="middle" font-size="17" class="mast-mark">R</text><circle cx="25" cy="24" r="3" fill="#8C2E22"/></svg><span>Reps 101</span></a>
+    <a class="brand" href="#c0" aria-label="Reps 101 — torna alla copertina"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="var(--ink)"/><text x="14.5" y="22.5" text-anchor="middle" font-size="17" class="mast-mark">R</text><circle cx="25" cy="24" r="3" fill="var(--bordeaux)"/></svg><span>Reps 101</span></a>
     <span class="mast-sep" aria-hidden="true">/</span>
     <span class="mast-cur">Tutorial</span>
     <div class="mast-right">
       <span class="mast-pos" id="mastPos">Copertina</span>
       <nav class="mast-nav" aria-label="Altre pagine"><a href="../01-board-principianti/board-principianti.html"><span>Board</span><span class="mast-x">principianti</span></a></nav>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Tema scuro" aria-pressed="true" title="Passa al tema chiaro"><svg class="ic-moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16.5 12.6A7.2 7.2 0 0 1 8.4 4.5a.55.55 0 0 0-.74-.74A8.3 8.3 0 1 0 17.24 13.34a.55.55 0 0 0-.74-.74Z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.3v2.3M10 15.4v2.3M2.3 10h2.3M15.4 10h2.3M4.55 4.55l1.6 1.6M13.85 13.85l1.6 1.6M15.45 4.55l-1.6 1.6M6.15 13.85l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </div>
   </div>
 </header>
@@ -531,68 +774,72 @@ details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
         <p class="eyebrow reveal"><span>Reps 101 · Manuale per principianti · 12/2026</span></p>
         <h1 id="hero-title" class="reveal" style="--d:70ms"><span>Come funzionano le</span> <em>reps, dall'inizio</em></h1>
         <p class="hero-sub reveal" style="--d:140ms">Un manuale in 12 capitoli per chi non ha mai comprato nulla dalla Cina: dove si guarda, come si cerca, come si usa un agente, come si legge un QC e quando dire no.</p>
-        <ul class="stats reveal" style="--d:210ms"><li class="stat"><b>12</b><span>Capitoli</span></li><li class="stat"><b>16</b><span>Video<br>4 IT · 12 EN</span></li><li class="stat"><b>20</b><span>Voci di glossario</span></li></ul>
+        <ul class="stats reveal" style="--d:210ms"><li class="stat"><b>12</b><span>Capitoli</span></li><li class="stat"><b>4</b><span>Video<br>2 IT · 2 EN</span></li><li class="stat"><b>20</b><span>Voci di glossario</span></li></ul>
+        <div class="hero-cta reveal" style="--d:260ms">
+          <a class="hero-skip" href="#c8"><span class="hero-skip-ic" aria-hidden="true"><svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.4 3.1c0-.8.87-1.3 1.56-.88l7.14 4.32c.66.4.66 1.35 0 1.75l-7.14 4.32c-.69.42-1.56-.08-1.56-.88Z" fill="currentColor"/></svg></span><span>Salta la lettura: guarda un video</span></a>
+          <span class="hero-cta-note">Se non vuoi leggere: cap. 08 · 4 video (2 IT · 2 EN)</span>
+        </div>
       </div>
       <div class="hero-art-wrap reveal" style="--d:160ms"><svg class="hero-art" viewBox="0 0 560 520" role="img" aria-label="Illustrazione: un catalogo fotografico Yupoo, una freccia verso un pacco arrivato in magazzino, un timbro QC e il pacco che parte verso casa.">
   <defs>
     <marker id="hah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#17150F"/>
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--sv-ink)"/>
     </marker>
   </defs>
-  <rect x="16" y="16" width="528" height="488" rx="20" fill="#EFE9DC" stroke="#17150F" stroke-opacity=".12"/>
-  <circle cx="292" cy="264" r="214" fill="none" stroke="#17150F" stroke-opacity=".055" stroke-width="1"/>
+  <rect x="16" y="16" width="528" height="488" rx="20" fill="var(--sv-frame)" stroke="var(--sv-ink)" stroke-opacity=".12"/>
+  <circle cx="292" cy="264" r="214" fill="none" stroke="var(--sv-ink)" stroke-opacity=".055" stroke-width="1"/>
 
   <!-- catalogo -->
-  <rect x="52" y="70" width="216" height="268" rx="12" fill="#17150F" fill-opacity=".07"/>
-  <rect x="46" y="62" width="216" height="268" rx="12" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".5" stroke-width="1.2"/>
-  <path d="M46 74 a12 12 0 0 1 12 -12 h192 a12 12 0 0 1 12 12 v22 h-216 z" fill="#17150F"/>
-  <text x="60" y="84.5" class="sm" font-size="8.6" letter-spacing="1.3" fill="#F5F1E8">CATALOGO · ALBUM</text>
-  <circle cx="234" cy="86" r="3" fill="#C9A25C" opacity=".85"/>
-  <circle cx="244" cy="86" r="3" fill="#C9A25C" opacity=".5"/>
-  <rect x="60" y="112" width="90" height="58" rx="4" fill="#E9E2D3" stroke="#17150F" stroke-opacity=".18" stroke-width="1"/><path d="M94 126 L80 135 L84 147 L93 142 L93 159 L117 159 L117 142 L126 147 L130 135 L116 126 L111 131 L99 131 Z" fill="#DCD2BC" stroke="#17150F" stroke-opacity=".28" stroke-width="1"/><rect x="158" y="112" width="90" height="58" rx="4" fill="#E9E2D3" stroke="#17150F" stroke-opacity=".18" stroke-width="1"/><path d="M192 126 L178 135 L182 147 L191 142 L191 159 L215 159 L215 142 L224 147 L228 135 L214 126 L209 131 L197 131 Z" fill="#DCD2BC" stroke="#17150F" stroke-opacity=".28" stroke-width="1"/><rect x="60" y="180" width="90" height="58" rx="4" fill="#E9E2D3" stroke="#17150F" stroke-opacity=".18" stroke-width="1"/><path d="M94 194 L80 203 L84 215 L93 210 L93 227 L117 227 L117 210 L126 215 L130 203 L116 194 L111 199 L99 199 Z" fill="#DCD2BC" stroke="#17150F" stroke-opacity=".28" stroke-width="1"/><rect x="158" y="180" width="90" height="58" rx="4" fill="#E9E2D3" stroke="#17150F" stroke-opacity=".18" stroke-width="1"/><path d="M192 194 L178 203 L182 215 L191 210 L191 227 L215 227 L215 210 L224 215 L228 203 L214 194 L209 199 L197 199 Z" fill="#DCD2BC" stroke="#17150F" stroke-opacity=".28" stroke-width="1"/><rect x="60" y="248" width="90" height="58" rx="4" fill="#E9E2D3" stroke="#17150F" stroke-opacity=".18" stroke-width="1"/><path d="M94 262 L80 271 L84 283 L93 278 L93 295 L117 295 L117 278 L126 283 L130 271 L116 262 L111 267 L99 267 Z" fill="#DCD2BC" stroke="#17150F" stroke-opacity=".28" stroke-width="1"/><rect x="158" y="248" width="90" height="58" rx="4" fill="#E9E2D3" stroke="#17150F" stroke-opacity=".18" stroke-width="1"/><path d="M192 262 L178 271 L182 283 L191 278 L191 295 L215 295 L215 278 L224 283 L228 271 L214 262 L209 267 L197 267 Z" fill="#DCD2BC" stroke="#17150F" stroke-opacity=".28" stroke-width="1"/>
-  <text x="60" y="323" class="sm" font-size="8.8" letter-spacing="1" fill="#5F594B">album · foto · codici</text>
+  <rect x="52" y="70" width="216" height="268" rx="12" fill="var(--sv-ink)" fill-opacity=".07"/>
+  <rect x="46" y="62" width="216" height="268" rx="12" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".5" stroke-width="1.2"/>
+  <path d="M46 74 a12 12 0 0 1 12 -12 h192 a12 12 0 0 1 12 12 v22 h-216 z" fill="var(--sv-ink)"/>
+  <text x="60" y="84.5" class="sm" font-size="8.6" letter-spacing="1.3" fill="var(--sv-on-ink)">CATALOGO · ALBUM</text>
+  <circle cx="234" cy="86" r="3" fill="var(--sv-gold)" opacity=".85"/>
+  <circle cx="244" cy="86" r="3" fill="var(--sv-gold)" opacity=".5"/>
+  <rect x="60" y="112" width="90" height="58" rx="4" fill="var(--sv-cell)" stroke="var(--sv-ink)" stroke-opacity=".18" stroke-width="1"/><path d="M94 126 L80 135 L84 147 L93 142 L93 159 L117 159 L117 142 L126 147 L130 135 L116 126 L111 131 L99 131 Z" fill="var(--sv-cloth)" stroke="var(--sv-ink)" stroke-opacity=".28" stroke-width="1"/><rect x="158" y="112" width="90" height="58" rx="4" fill="var(--sv-cell)" stroke="var(--sv-ink)" stroke-opacity=".18" stroke-width="1"/><path d="M192 126 L178 135 L182 147 L191 142 L191 159 L215 159 L215 142 L224 147 L228 135 L214 126 L209 131 L197 131 Z" fill="var(--sv-cloth)" stroke="var(--sv-ink)" stroke-opacity=".28" stroke-width="1"/><rect x="60" y="180" width="90" height="58" rx="4" fill="var(--sv-cell)" stroke="var(--sv-ink)" stroke-opacity=".18" stroke-width="1"/><path d="M94 194 L80 203 L84 215 L93 210 L93 227 L117 227 L117 210 L126 215 L130 203 L116 194 L111 199 L99 199 Z" fill="var(--sv-cloth)" stroke="var(--sv-ink)" stroke-opacity=".28" stroke-width="1"/><rect x="158" y="180" width="90" height="58" rx="4" fill="var(--sv-cell)" stroke="var(--sv-ink)" stroke-opacity=".18" stroke-width="1"/><path d="M192 194 L178 203 L182 215 L191 210 L191 227 L215 227 L215 210 L224 215 L228 203 L214 194 L209 199 L197 199 Z" fill="var(--sv-cloth)" stroke="var(--sv-ink)" stroke-opacity=".28" stroke-width="1"/><rect x="60" y="248" width="90" height="58" rx="4" fill="var(--sv-cell)" stroke="var(--sv-ink)" stroke-opacity=".18" stroke-width="1"/><path d="M94 262 L80 271 L84 283 L93 278 L93 295 L117 295 L117 278 L126 283 L130 271 L116 262 L111 267 L99 267 Z" fill="var(--sv-cloth)" stroke="var(--sv-ink)" stroke-opacity=".28" stroke-width="1"/><rect x="158" y="248" width="90" height="58" rx="4" fill="var(--sv-cell)" stroke="var(--sv-ink)" stroke-opacity=".18" stroke-width="1"/><path d="M192 262 L178 271 L182 283 L191 278 L191 295 L215 295 L215 278 L224 283 L228 271 L214 262 L209 267 L197 267 Z" fill="var(--sv-cloth)" stroke="var(--sv-ink)" stroke-opacity=".28" stroke-width="1"/>
+  <text x="60" y="323" class="sm" font-size="8.8" letter-spacing="1" fill="var(--sv-muted)">album · foto · codici</text>
 
   <!-- timbro QC -->
   <g class="fade" style="--fi:520ms" transform="rotate(-9 310 84)">
-    <circle cx="310" cy="84" r="38" fill="#F8F1E7" stroke="#8C2E22" stroke-width="1.6"/>
-    <circle cx="310" cy="84" r="30" fill="none" stroke="#8C2E22" stroke-width="1.1" stroke-dasharray="3 4"/>
-    <text x="310" y="94" text-anchor="middle" class="ss" font-size="24" fill="#8C2E22">QC</text>
+    <circle cx="310" cy="84" r="38" fill="var(--sv-stamp)" stroke="var(--sv-red)" stroke-width="1.6"/>
+    <circle cx="310" cy="84" r="30" fill="none" stroke="var(--sv-red)" stroke-width="1.1" stroke-dasharray="3 4"/>
+    <text x="310" y="94" text-anchor="middle" class="ss" font-size="24" fill="var(--sv-red)">QC</text>
   </g>
 
   <!-- freccia 1: catalogo -> pacco -->
-  <path class="draw" pathLength="1" d="M266 190 C 292 180, 320 182, 344 194" fill="none" stroke="#17150F" stroke-width="1.7" stroke-dasharray="1" marker-end="url(#hah)" style="--fd:150ms"/>
+  <path class="draw" pathLength="1" d="M266 190 C 292 180, 320 182, 344 194" fill="none" stroke="var(--sv-ink)" stroke-width="1.7" stroke-dasharray="1" marker-end="url(#hah)" style="--fd:150ms"/>
 
   <!-- pacco -->
   <g class="fade" style="--fi:60ms">
-    <path d="M356 150 L378 130 L528 130 L506 150 Z" fill="#F0E6CF" stroke="#17150F" stroke-opacity=".5" stroke-width="1.3"/>
-    <path d="M506 150 L528 130 L528 250 L506 270 Z" fill="#D9C9A5" stroke="#17150F" stroke-opacity=".5" stroke-width="1.3"/>
-    <rect x="356" y="150" width="150" height="120" fill="#E7D9BE" stroke="#17150F" stroke-opacity=".55" stroke-width="1.4"/>
-    <path d="M424 150 L446 130 L464 130 L442 150 Z" fill="#C9A25C" opacity=".8"/>
-    <rect x="424" y="150" width="18" height="120" fill="#C9A25C" opacity=".7"/>
-    <rect x="466" y="196" width="28" height="34" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".3"/>
-    <path d="M471 205 h18 M471 211 h18 M471 217 h10" stroke="#17150F" stroke-opacity=".3" stroke-width="1.2"/>
+    <path d="M356 150 L378 130 L528 130 L506 150 Z" fill="var(--sv-kraft-1)" stroke="var(--sv-ink)" stroke-opacity=".5" stroke-width="1.3"/>
+    <path d="M506 150 L528 130 L528 250 L506 270 Z" fill="var(--sv-kraft-2)" stroke="var(--sv-ink)" stroke-opacity=".5" stroke-width="1.3"/>
+    <rect x="356" y="150" width="150" height="120" fill="var(--sv-kraft-3)" stroke="var(--sv-ink)" stroke-opacity=".55" stroke-width="1.4"/>
+    <path d="M424 150 L446 130 L464 130 L442 150 Z" fill="var(--sv-gold)" opacity=".8"/>
+    <rect x="424" y="150" width="18" height="120" fill="var(--sv-gold)" opacity=".7"/>
+    <rect x="466" y="196" width="28" height="34" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".3"/>
+    <path d="M471 205 h18 M471 211 h18 M471 217 h10" stroke="var(--sv-ink)" stroke-opacity=".3" stroke-width="1.2"/>
   </g>
 
   <!-- freccia 2: pacco -> casa -->
-  <path class="draw" pathLength="1" d="M424 272 C 424 312, 448 320, 460 342" fill="none" stroke="#17150F" stroke-width="1.7" stroke-dasharray="1" marker-end="url(#hah)" style="--fd:820ms"/>
+  <path class="draw" pathLength="1" d="M424 272 C 424 312, 448 320, 460 342" fill="none" stroke="var(--sv-ink)" stroke-width="1.7" stroke-dasharray="1" marker-end="url(#hah)" style="--fd:820ms"/>
 
   <!-- casa -->
   <g class="fade" style="--fi:900ms">
-    <path d="M470 350 L528 398 L412 398 Z" fill="#8C2E22" stroke="#6F2319" stroke-width="1.2"/>
-    <rect x="430" y="398" width="80" height="48" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".5" stroke-width="1.3"/>
-    <rect x="462" y="414" width="16" height="32" fill="#5C6C49" opacity=".85"/>
-    <rect x="440" y="406" width="14" height="14" fill="#C9A25C" opacity=".9"/>
-    <text x="470" y="470" text-anchor="middle" class="sm" font-size="9.4" letter-spacing="1.4" fill="#5F594B">A CASA</text>
+    <path d="M470 350 L528 398 L412 398 Z" fill="var(--sv-red)" stroke="var(--sv-red-d)" stroke-width="1.2"/>
+    <rect x="430" y="398" width="80" height="48" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".5" stroke-width="1.3"/>
+    <rect x="462" y="414" width="16" height="32" fill="var(--sv-olive)" opacity=".85"/>
+    <rect x="440" y="406" width="14" height="14" fill="var(--sv-gold)" opacity=".9"/>
+    <text x="470" y="470" text-anchor="middle" class="sm" font-size="9.4" letter-spacing="1.4" fill="var(--sv-muted)">A CASA</text>
   </g>
 
   <!-- cinque mosse -->
   <g class="fade" style="--fi:1040ms">
-    <circle cx="60" cy="420" r="3.4" fill="#A9823F" opacity=".55"/>
-    <circle cx="84" cy="420" r="3.4" fill="#A9823F" opacity=".55"/>
-    <circle cx="108" cy="420" r="3.4" fill="#A9823F" opacity=".55"/>
-    <circle cx="132" cy="420" r="3.4" fill="#A9823F" opacity=".55"/>
-    <circle cx="156" cy="420" r="4.4" fill="#8C2E22"/>
-    <text x="60" y="446" class="sm" font-size="9" letter-spacing="1.2" fill="#5F594B">CINQUE MOSSE</text>
+    <circle cx="60" cy="420" r="3.4" fill="var(--sv-gold-d)" opacity=".55"/>
+    <circle cx="84" cy="420" r="3.4" fill="var(--sv-gold-d)" opacity=".55"/>
+    <circle cx="108" cy="420" r="3.4" fill="var(--sv-gold-d)" opacity=".55"/>
+    <circle cx="132" cy="420" r="3.4" fill="var(--sv-gold-d)" opacity=".55"/>
+    <circle cx="156" cy="420" r="4.4" fill="var(--sv-red)"/>
+    <text x="60" y="446" class="sm" font-size="9" letter-spacing="1.2" fill="var(--sv-muted)">CINQUE MOSSE</text>
   </g>
 </svg></div>
     </div>
@@ -605,7 +852,7 @@ details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
       <ol class="qsteps"><li class="qstep"><a class="qstep-a" href="#c4"><span class="qstep-n" aria-hidden="true">1</span><span class="qstep-t"><span class="sr-only">Passo 1: </span>Trova il seller</span><span class="qstep-d">W2C nei thread, trusted list, date recenti.</span><span class="qstep-go">Approfondisci · cap. 04</span></a></li><li class="qstep"><a class="qstep-a" href="#c2"><span class="qstep-n" aria-hidden="true">2</span><span class="qstep-t"><span class="sr-only">Passo 2: </span>Apri il catalogo</span><span class="qstep-d">Album Yupoo: foto, codice, link da copiare.</span><span class="qstep-go">Approfondisci · cap. 02</span></a></li><li class="qstep"><a class="qstep-a" href="#c3"><span class="qstep-n" aria-hidden="true">3</span><span class="qstep-t"><span class="sr-only">Passo 3: </span>Ordina con l'agente</span><span class="qstep-d">Incolla il link, carica il saldo, ordina.</span><span class="qstep-go">Approfondisci · cap. 03</span></a></li><li class="qstep"><a class="qstep-a" href="#c6"><span class="qstep-n" aria-hidden="true">4</span><span class="qstep-t"><span class="sr-only">Passo 4: </span>Controlla il QC</span><span class="qstep-d">Foto dal magazzino: GL approva, RL rifiuta.</span><span class="qstep-go">Approfondisci · cap. 06</span></a></li><li class="qstep"><a class="qstep-a" href="#c7"><span class="qstep-n" aria-hidden="true">5</span><span class="qstep-t"><span class="sr-only">Passo 5: </span>Spedisci</span><span class="qstep-d">Linea, dichiarazione, dogana: poi non controlli più.</span><span class="qstep-go">Approfondisci · cap. 07</span></a></li></ol>
       <div class="qacts">
         <p class="qacts-lab">Da dove cominciare oggi</p>
-        <ul class="qacts-list"><li><a class="qact" href="#c3"><span class="qact-n" aria-hidden="true">01</span><span><span class="qact-t">Fai il primo ordine</span><span class="qact-d">Leggi il cap. 03: l'agente in 8 passi</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="qact" href="#c8"><span class="qact-n" aria-hidden="true">02</span><span><span class="qact-t">Guarda un video di 5 min</span><span class="qact-d">Cap. 08 · 16 video, 4 in italiano</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="qact" href="#c10"><span class="qact-n" aria-hidden="true">03</span><span><span class="qact-t">Usa la checklist prima di pagare</span><span class="qact-d">Cap. 10 · 9 punti, salvata nel browser</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+        <ul class="qacts-list"><li><a class="qact" href="#c3"><span class="qact-n" aria-hidden="true">01</span><span><span class="qact-t">Fai il primo ordine</span><span class="qact-d">Leggi il cap. 03: l'agente in 8 passi</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="qact" href="#c8"><span class="qact-n" aria-hidden="true">02</span><span><span class="qact-t">Guarda un video invece di leggere</span><span class="qact-d">Cap. 08 · 4 video scelti: 2 IT e 2 EN</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="qact" href="#c10"><span class="qact-n" aria-hidden="true">03</span><span><span class="qact-t">Usa la checklist prima di pagare</span><span class="qact-d">Cap. 10 · 9 punti, salvata nel browser</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
       </div>
     </div>
   </section>
@@ -625,13 +872,13 @@ details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
   <div class="chap-blocks">
 <div class="blk reveal"><p>Le reps si comprano in due tempi: prima si decide <em>cosa</em> e <em>da chi</em>, poi entra in scena un intermediario che compra in Cina, controlla e spedisce. In mezzo c'è un magazzino dove il pacco si ferma e dove tu puoi ancora dire no.</p></div>
 <figure class="blk fig reveal"><div class="fig-frame"><svg class="flow-h" viewBox="0 0 1040 190" role="img" aria-label="Diagramma di flusso in cinque passi: 1 Trovi il seller, 2 Apri il catalogo, 3 Compri con l'agente, 4 QC in warehouse, 5 Spedisci.">
-  <defs><marker id="fah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#17150F"/></marker></defs>
-  <path class="draw" pathLength="1" d="M218 99 H 230" fill="none" stroke="#17150F" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fah)" style="--fd:240ms"/><path class="draw" pathLength="1" d="M412 99 H 424" fill="none" stroke="#17150F" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fah)" style="--fd:370ms"/><path class="draw" pathLength="1" d="M606 99 H 618" fill="none" stroke="#17150F" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fah)" style="--fd:500ms"/><path class="draw" pathLength="1" d="M800 99 H 812" fill="none" stroke="#17150F" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fah)" style="--fd:630ms"/>
-  <g class="fade" style="--fi:120ms"><rect x="46" y="36" width="168" height="126" rx="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".42" stroke-width="1.2"/><circle cx="192" cy="54" r="12" fill="#A9823F"/><text x="192" y="58" text-anchor="middle" class="ss" font-size="11.5" fill="#FBF8F1">01</text><text x="62" y="62" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">PASSO 01</text><text x="62" y="90" class="ss" font-size="19.5" fill="#17150F">Trovi il</text><text x="62" y="113" class="ss" font-size="19.5" fill="#17150F">seller</text><text x="62" y="138" class="sm" font-size="8.8" letter-spacing=".6" fill="#5F594B">reddit · wiki</text></g><g class="fade" style="--fi:230ms"><rect x="240" y="36" width="168" height="126" rx="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".42" stroke-width="1.2"/><circle cx="386" cy="54" r="12" fill="#17150F"/><text x="386" y="58" text-anchor="middle" class="ss" font-size="11.5" fill="#FBF8F1">02</text><text x="256" y="62" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">PASSO 02</text><text x="256" y="90" class="ss" font-size="19.5" fill="#17150F">Apri il</text><text x="256" y="113" class="ss" font-size="19.5" fill="#17150F">catalogo</text><text x="256" y="138" class="sm" font-size="8.8" letter-spacing=".6" fill="#5F594B">yupoo · album</text></g><g class="fade" style="--fi:340ms"><rect x="434" y="36" width="168" height="126" rx="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".42" stroke-width="1.2"/><circle cx="580" cy="54" r="12" fill="#17150F"/><text x="580" y="58" text-anchor="middle" class="ss" font-size="11.5" fill="#FBF8F1">03</text><text x="450" y="62" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">PASSO 03</text><text x="450" y="90" class="ss" font-size="19.5" fill="#17150F">Compri con</text><text x="450" y="113" class="ss" font-size="19.5" fill="#17150F">l'agente</text><text x="450" y="138" class="sm" font-size="8.8" letter-spacing=".6" fill="#5F594B">weidian · taobao</text></g><g class="fade" style="--fi:450ms"><rect x="628" y="36" width="168" height="126" rx="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".42" stroke-width="1.2"/><circle cx="774" cy="54" r="12" fill="#5C6C49"/><text x="774" y="58" text-anchor="middle" class="ss" font-size="11.5" fill="#FBF8F1">04</text><text x="644" y="62" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">PASSO 04</text><text x="644" y="90" class="ss" font-size="19.5" fill="#17150F">QC in</text><text x="644" y="113" class="ss" font-size="19.5" fill="#17150F">warehouse</text><text x="644" y="138" class="sm" font-size="8.8" letter-spacing=".6" fill="#5F594B">foto · GL / RL</text></g><g class="fade" style="--fi:560ms"><rect x="822" y="36" width="168" height="126" rx="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".42" stroke-width="1.2"/><circle cx="968" cy="54" r="12" fill="#8C2E22"/><text x="968" y="58" text-anchor="middle" class="ss" font-size="11.5" fill="#FBF8F1">05</text><text x="838" y="62" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">PASSO 05</text><text x="838" y="104" class="ss" font-size="19.5" fill="#17150F">Spedisci</text><text x="838" y="138" class="sm" font-size="8.8" letter-spacing=".6" fill="#5F594B">linea · dogana</text></g>
+  <defs><marker id="fah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--sv-ink)"/></marker></defs>
+  <path class="draw" pathLength="1" d="M218 99 H 230" fill="none" stroke="var(--sv-ink)" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fah)" style="--fd:240ms"/><path class="draw" pathLength="1" d="M412 99 H 424" fill="none" stroke="var(--sv-ink)" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fah)" style="--fd:370ms"/><path class="draw" pathLength="1" d="M606 99 H 618" fill="none" stroke="var(--sv-ink)" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fah)" style="--fd:500ms"/><path class="draw" pathLength="1" d="M800 99 H 812" fill="none" stroke="var(--sv-ink)" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fah)" style="--fd:630ms"/>
+  <g class="fade" style="--fi:120ms"><rect x="46" y="36" width="168" height="126" rx="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".42" stroke-width="1.2"/><circle cx="192" cy="54" r="12" fill="var(--sv-gold-d)"/><text x="192" y="58" text-anchor="middle" class="ss" font-size="11.5" fill="var(--sv-on-acc)">01</text><text x="62" y="62" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">PASSO 01</text><text x="62" y="90" class="ss" font-size="19.5" fill="var(--sv-ink)">Trovi il</text><text x="62" y="113" class="ss" font-size="19.5" fill="var(--sv-ink)">seller</text><text x="62" y="138" class="sm" font-size="8.8" letter-spacing=".6" fill="var(--sv-muted)">reddit · wiki</text></g><g class="fade" style="--fi:230ms"><rect x="240" y="36" width="168" height="126" rx="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".42" stroke-width="1.2"/><circle cx="386" cy="54" r="12" fill="var(--sv-ink)"/><text x="386" y="58" text-anchor="middle" class="ss" font-size="11.5" fill="var(--sv-on-acc)">02</text><text x="256" y="62" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">PASSO 02</text><text x="256" y="90" class="ss" font-size="19.5" fill="var(--sv-ink)">Apri il</text><text x="256" y="113" class="ss" font-size="19.5" fill="var(--sv-ink)">catalogo</text><text x="256" y="138" class="sm" font-size="8.8" letter-spacing=".6" fill="var(--sv-muted)">yupoo · album</text></g><g class="fade" style="--fi:340ms"><rect x="434" y="36" width="168" height="126" rx="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".42" stroke-width="1.2"/><circle cx="580" cy="54" r="12" fill="var(--sv-ink)"/><text x="580" y="58" text-anchor="middle" class="ss" font-size="11.5" fill="var(--sv-on-acc)">03</text><text x="450" y="62" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">PASSO 03</text><text x="450" y="90" class="ss" font-size="19.5" fill="var(--sv-ink)">Compri con</text><text x="450" y="113" class="ss" font-size="19.5" fill="var(--sv-ink)">l'agente</text><text x="450" y="138" class="sm" font-size="8.8" letter-spacing=".6" fill="var(--sv-muted)">weidian · taobao</text></g><g class="fade" style="--fi:450ms"><rect x="628" y="36" width="168" height="126" rx="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".42" stroke-width="1.2"/><circle cx="774" cy="54" r="12" fill="var(--sv-olive)"/><text x="774" y="58" text-anchor="middle" class="ss" font-size="11.5" fill="var(--sv-on-acc)">04</text><text x="644" y="62" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">PASSO 04</text><text x="644" y="90" class="ss" font-size="19.5" fill="var(--sv-ink)">QC in</text><text x="644" y="113" class="ss" font-size="19.5" fill="var(--sv-ink)">warehouse</text><text x="644" y="138" class="sm" font-size="8.8" letter-spacing=".6" fill="var(--sv-muted)">foto · GL / RL</text></g><g class="fade" style="--fi:560ms"><rect x="822" y="36" width="168" height="126" rx="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".42" stroke-width="1.2"/><circle cx="968" cy="54" r="12" fill="var(--sv-red)"/><text x="968" y="58" text-anchor="middle" class="ss" font-size="11.5" fill="var(--sv-on-acc)">05</text><text x="838" y="62" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">PASSO 05</text><text x="838" y="104" class="ss" font-size="19.5" fill="var(--sv-ink)">Spedisci</text><text x="838" y="138" class="sm" font-size="8.8" letter-spacing=".6" fill="var(--sv-muted)">linea · dogana</text></g>
 </svg><svg class="flow-v" viewBox="0 0 360 612" role="img" aria-label="Diagramma di flusso in cinque passi: 1 Trovi il seller, 2 Apri il catalogo, 3 Compri con l'agente, 4 QC in warehouse, 5 Spedisci.">
-  <defs><marker id="fav" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#17150F"/></marker></defs>
-  <path class="draw" pathLength="1" d="M180 108 V 126" fill="none" stroke="#17150F" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fav)" style="--fd:200ms"/><path class="draw" pathLength="1" d="M180 232 V 250" fill="none" stroke="#17150F" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fav)" style="--fd:330ms"/><path class="draw" pathLength="1" d="M180 356 V 374" fill="none" stroke="#17150F" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fav)" style="--fd:460ms"/><path class="draw" pathLength="1" d="M180 480 V 498" fill="none" stroke="#17150F" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fav)" style="--fd:590ms"/>
-  <g class="fade" style="--fi:90ms"><rect x="16" y="8" width="328" height="96" rx="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".42" stroke-width="1.2"/><circle cx="316" cy="38" r="12" fill="#A9823F"/><text x="316" y="42" text-anchor="middle" class="ss" font-size="11.5" fill="#FBF8F1">01</text><text x="36" y="36" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">PASSO 01</text><text x="36" y="66" class="ss" font-size="20.5" fill="#17150F">Trovi il seller</text><text x="36" y="88" class="sm" font-size="9" letter-spacing=".6" fill="#5F594B">reddit · wiki</text></g><g class="fade" style="--fi:200ms"><rect x="16" y="132" width="328" height="96" rx="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".42" stroke-width="1.2"/><circle cx="316" cy="162" r="12" fill="#17150F"/><text x="316" y="166" text-anchor="middle" class="ss" font-size="11.5" fill="#FBF8F1">02</text><text x="36" y="160" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">PASSO 02</text><text x="36" y="190" class="ss" font-size="20.5" fill="#17150F">Apri il catalogo</text><text x="36" y="212" class="sm" font-size="9" letter-spacing=".6" fill="#5F594B">yupoo · album</text></g><g class="fade" style="--fi:310ms"><rect x="16" y="256" width="328" height="96" rx="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".42" stroke-width="1.2"/><circle cx="316" cy="286" r="12" fill="#17150F"/><text x="316" y="290" text-anchor="middle" class="ss" font-size="11.5" fill="#FBF8F1">03</text><text x="36" y="284" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">PASSO 03</text><text x="36" y="314" class="ss" font-size="20.5" fill="#17150F">Compri con l'agente</text><text x="36" y="336" class="sm" font-size="9" letter-spacing=".6" fill="#5F594B">weidian · taobao</text></g><g class="fade" style="--fi:420ms"><rect x="16" y="380" width="328" height="96" rx="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".42" stroke-width="1.2"/><circle cx="316" cy="410" r="12" fill="#5C6C49"/><text x="316" y="414" text-anchor="middle" class="ss" font-size="11.5" fill="#FBF8F1">04</text><text x="36" y="408" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">PASSO 04</text><text x="36" y="438" class="ss" font-size="20.5" fill="#17150F">QC in warehouse</text><text x="36" y="460" class="sm" font-size="9" letter-spacing=".6" fill="#5F594B">foto · GL / RL</text></g><g class="fade" style="--fi:530ms"><rect x="16" y="504" width="328" height="96" rx="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".42" stroke-width="1.2"/><circle cx="316" cy="534" r="12" fill="#8C2E22"/><text x="316" y="538" text-anchor="middle" class="ss" font-size="11.5" fill="#FBF8F1">05</text><text x="36" y="532" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">PASSO 05</text><text x="36" y="562" class="ss" font-size="20.5" fill="#17150F">Spedisci</text><text x="36" y="584" class="sm" font-size="9" letter-spacing=".6" fill="#5F594B">linea · dogana</text></g>
+  <defs><marker id="fav" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--sv-ink)"/></marker></defs>
+  <path class="draw" pathLength="1" d="M180 108 V 126" fill="none" stroke="var(--sv-ink)" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fav)" style="--fd:200ms"/><path class="draw" pathLength="1" d="M180 232 V 250" fill="none" stroke="var(--sv-ink)" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fav)" style="--fd:330ms"/><path class="draw" pathLength="1" d="M180 356 V 374" fill="none" stroke="var(--sv-ink)" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fav)" style="--fd:460ms"/><path class="draw" pathLength="1" d="M180 480 V 498" fill="none" stroke="var(--sv-ink)" stroke-width="1.5" stroke-dasharray="1" marker-end="url(#fav)" style="--fd:590ms"/>
+  <g class="fade" style="--fi:90ms"><rect x="16" y="8" width="328" height="96" rx="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".42" stroke-width="1.2"/><circle cx="316" cy="38" r="12" fill="var(--sv-gold-d)"/><text x="316" y="42" text-anchor="middle" class="ss" font-size="11.5" fill="var(--sv-on-acc)">01</text><text x="36" y="36" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">PASSO 01</text><text x="36" y="66" class="ss" font-size="20.5" fill="var(--sv-ink)">Trovi il seller</text><text x="36" y="88" class="sm" font-size="9" letter-spacing=".6" fill="var(--sv-muted)">reddit · wiki</text></g><g class="fade" style="--fi:200ms"><rect x="16" y="132" width="328" height="96" rx="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".42" stroke-width="1.2"/><circle cx="316" cy="162" r="12" fill="var(--sv-ink)"/><text x="316" y="166" text-anchor="middle" class="ss" font-size="11.5" fill="var(--sv-on-acc)">02</text><text x="36" y="160" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">PASSO 02</text><text x="36" y="190" class="ss" font-size="20.5" fill="var(--sv-ink)">Apri il catalogo</text><text x="36" y="212" class="sm" font-size="9" letter-spacing=".6" fill="var(--sv-muted)">yupoo · album</text></g><g class="fade" style="--fi:310ms"><rect x="16" y="256" width="328" height="96" rx="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".42" stroke-width="1.2"/><circle cx="316" cy="286" r="12" fill="var(--sv-ink)"/><text x="316" y="290" text-anchor="middle" class="ss" font-size="11.5" fill="var(--sv-on-acc)">03</text><text x="36" y="284" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">PASSO 03</text><text x="36" y="314" class="ss" font-size="20.5" fill="var(--sv-ink)">Compri con l'agente</text><text x="36" y="336" class="sm" font-size="9" letter-spacing=".6" fill="var(--sv-muted)">weidian · taobao</text></g><g class="fade" style="--fi:420ms"><rect x="16" y="380" width="328" height="96" rx="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".42" stroke-width="1.2"/><circle cx="316" cy="410" r="12" fill="var(--sv-olive)"/><text x="316" y="414" text-anchor="middle" class="ss" font-size="11.5" fill="var(--sv-on-acc)">04</text><text x="36" y="408" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">PASSO 04</text><text x="36" y="438" class="ss" font-size="20.5" fill="var(--sv-ink)">QC in warehouse</text><text x="36" y="460" class="sm" font-size="9" letter-spacing=".6" fill="var(--sv-muted)">foto · GL / RL</text></g><g class="fade" style="--fi:530ms"><rect x="16" y="504" width="328" height="96" rx="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".42" stroke-width="1.2"/><circle cx="316" cy="534" r="12" fill="var(--sv-red)"/><text x="316" y="538" text-anchor="middle" class="ss" font-size="11.5" fill="var(--sv-on-acc)">05</text><text x="36" y="532" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">PASSO 05</text><text x="36" y="562" class="ss" font-size="20.5" fill="var(--sv-ink)">Spedisci</text><text x="36" y="584" class="sm" font-size="9" letter-spacing=".6" fill="var(--sv-muted)">linea · dogana</text></g>
 </svg></div><figcaption class="figcap">Fig. 1 · Il flusso completo in cinque mosse. Vale per un paio di scarpe come per un haul da 20 kg.</figcaption></figure>
 <div class="blk reveal"><ol class="steps"><li class="step"><div class="step-body"><div class="step-top"><h3 class="step-h">Trovi il seller</h3><span class="step-tag">Reddit · wiki · liste</span></div><p>Lo scopri in un thread, in una lista community o in un catalogo Yupoo passato in un commento. Il seller non è un negozio: è chi produce o rivende quel capo.</p></div></li><li class="step"><div class="step-body"><div class="step-top"><h3 class="step-h">Apri il catalogo</h3><span class="step-tag">Yupoo</span></div><p>Sul catalogo vedi gli album, le foto e i codici. Da lì non si compra: si prende il link dell'articolo e si va dall'agente.</p></div></li><li class="step"><div class="step-body"><div class="step-top"><h3 class="step-h">Compri con l'agente</h3><span class="step-tag">Weidian · Taobao · 1688</span></div><p>L'agente acquista per te sul marketplace cinese e riceve il capo nel suo magazzino. Paghi dal saldo che hai caricato.</p></div></li><li class="step"><div class="step-body"><div class="step-top"><h3 class="step-h">Controlli il QC</h3><span class="step-tag">Decisione: GL o RL</span></div><p>Il magazzino fotografa il capo e ti mostra le foto. Tu rispondi: GL (approva) o RL (rifiuta). È l'ultimo momento in cui puoi dire no senza aver già spedito.</p></div></li><li class="step"><div class="step-body"><div class="step-top"><h3 class="step-h">Spedisci</h3><span class="step-tag">Linea · dogana</span></div><p>Scegli la linea, dichiari il valore, paghi. Il pacco esce dal magazzino e passa per la dogana: da qui in poi nessuno può garantirti tempi o esito.</p></div></li></ol></div>
 <div class="blk reveal"><aside class="callout fact"><p class="co-lab">In una frase</p><div class="co-tx">Il seller vende, l'agente compra e conserva, il magazzino fotografa, tu decidi. Reddit e le liste servono a scegliere bene il primo anello: il resto del manuale è l'approfondimento di queste cinque mosse.</div></aside></div>
@@ -736,75 +983,75 @@ details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
   <div class="chap-blocks">
 <div class="blk reveal"><p>Il magazzino dell'agente fotografa il capo appena arrivato e ti manda le foto. Tu le guardi e rispondi con due lettere: <strong>GL</strong> (via libera) o <strong>RL</strong> (rifiuta). Tutto qui — ma è la decisione con più leve in tutto il processo, perché è l'unica che prendi mentre il capo è ancora a disposizione.</p></div>
 <figure class="blk fig reveal"><div class="fig-frame"><svg class="qc-d" viewBox="0 0 920 460" role="img" aria-label="Esempio illustrativo di foto QC: una felpa dentro la cornice delle foto del magazzino. Quattro pin numerati indicano le zone da controllare: 1 logo, 2 misure, 3 cuciture, 4 tag. Sotto, due pulsanti: GL approva e RL rifiuta.">
-  <rect x="20" y="20" width="340" height="400" rx="12" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".45" stroke-width="1.2"/>
-  <path d="M20 32 a12 12 0 0 1 12 -12 h316 a12 12 0 0 1 12 12 v22 h-340 z" fill="#17150F"/>
-  <text x="36" y="42" class="sm" font-size="8.8" letter-spacing="1.4" fill="#F5F1E8">FOTO QC · MAGAZZINO</text>
-  <circle cx="330" cy="36" r="3" fill="#C9A25C" opacity=".85"/>
-  <circle cx="320" cy="36" r="3" fill="#C9A25C" opacity=".5"/>
-  <circle cx="310" cy="36" r="3" fill="#C9A25C" opacity=".3"/>
+  <rect x="20" y="20" width="340" height="400" rx="12" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".45" stroke-width="1.2"/>
+  <path d="M20 32 a12 12 0 0 1 12 -12 h316 a12 12 0 0 1 12 12 v22 h-340 z" fill="var(--sv-ink)"/>
+  <text x="36" y="42" class="sm" font-size="8.8" letter-spacing="1.4" fill="var(--sv-on-ink)">FOTO QC · MAGAZZINO</text>
+  <circle cx="330" cy="36" r="3" fill="var(--sv-gold)" opacity=".85"/>
+  <circle cx="320" cy="36" r="3" fill="var(--sv-gold)" opacity=".5"/>
+  <circle cx="310" cy="36" r="3" fill="var(--sv-gold)" opacity=".3"/>
     <g class="fade" style="--fi:120ms">
-    <path d="M140 178 L114 196 Q106 202 107 212 L98 318 Q97 332 111 334 L140 336 Z" fill="#E6DECB" stroke="#17150F" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M240 178 L266 196 Q274 202 273 212 L282 318 Q283 332 269 334 L240 336 Z" fill="#E6DECB" stroke="#17150F" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M99 316 L138 320 M281 316 L242 320" stroke="#17150F" stroke-opacity=".5" stroke-width="1.1"/>
-    <path d="M140 170 C140 128 162 114 190 114 C218 114 240 128 240 170 Z" fill="#EAE2D0" stroke="#17150F" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M140 182 Q140 170 152 170 L228 170 Q240 170 240 182 L240 352 Q240 366 228 366 L152 366 Q140 366 140 352 Z" fill="#EDE6D6" stroke="#17150F" stroke-width="1.4" stroke-linejoin="round"/>
-    <ellipse cx="190" cy="168" rx="27" ry="14" fill="#FBF8F1" stroke="#17150F" stroke-width="1.2"/>
-    <path d="M150 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M158 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M166 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M174 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M182 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M190 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M198 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M206 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M214 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M222 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M230 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/>
-    <path d="M179 180 L177 218 M201 180 L203 218" stroke="#17150F" stroke-width="1.3" stroke-linecap="round"/>
-    <circle cx="177" cy="220" r="2.2" fill="#17150F"/><circle cx="203" cy="220" r="2.2" fill="#17150F"/>
-    <path d="M160 292 L220 292 L212 338 Q190 342 168 338 Z" fill="none" stroke="#17150F" stroke-width="1.2" stroke-linejoin="round"/>
-    <rect x="150" y="214" width="24" height="24" rx="3" fill="#A9823F" opacity=".45"/>
-    <path d="M166 366 v13 q0 3 3 3 h8 q3 0 3 -3 v-13 z" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".6" stroke-width="1"/>
-    <path d="M170 372 h6 M170 376 h6" stroke="#17150F" stroke-opacity=".35" stroke-width="1"/>
+    <path d="M140 178 L114 196 Q106 202 107 212 L98 318 Q97 332 111 334 L140 336 Z" fill="var(--sv-g1)" stroke="var(--sv-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M240 178 L266 196 Q274 202 273 212 L282 318 Q283 332 269 334 L240 336 Z" fill="var(--sv-g1)" stroke="var(--sv-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M99 316 L138 320 M281 316 L242 320" stroke="var(--sv-ink)" stroke-opacity=".5" stroke-width="1.1"/>
+    <path d="M140 170 C140 128 162 114 190 114 C218 114 240 128 240 170 Z" fill="var(--sv-g2)" stroke="var(--sv-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M140 182 Q140 170 152 170 L228 170 Q240 170 240 182 L240 352 Q240 366 228 366 L152 366 Q140 366 140 352 Z" fill="var(--sv-g3)" stroke="var(--sv-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+    <ellipse cx="190" cy="168" rx="27" ry="14" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-width="1.2"/>
+    <path d="M150 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M158 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M166 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M174 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M182 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M190 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M198 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M206 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M214 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M222 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M230 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/>
+    <path d="M179 180 L177 218 M201 180 L203 218" stroke="var(--sv-ink)" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="177" cy="220" r="2.2" fill="var(--sv-ink)"/><circle cx="203" cy="220" r="2.2" fill="var(--sv-ink)"/>
+    <path d="M160 292 L220 292 L212 338 Q190 342 168 338 Z" fill="none" stroke="var(--sv-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="150" y="214" width="24" height="24" rx="3" fill="var(--sv-gold-d)" opacity=".45"/>
+    <path d="M166 366 v13 q0 3 3 3 h8 q3 0 3 -3 v-13 z" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".6" stroke-width="1"/>
+    <path d="M170 372 h6 M170 376 h6" stroke="var(--sv-ink)" stroke-opacity=".35" stroke-width="1"/>
   </g>
     <g class="fade" style="--fi:420ms">
-    <path d="M300 156 V 358 M294 156 H 306 M294 358 H 306" fill="none" stroke="#17150F" stroke-opacity=".55" stroke-width="1.1"/>
-    <path d="M300 196 l-4 7 h8 z M300 320 l-4 -7 h8 z" fill="#17150F" opacity=".55"/>
+    <path d="M300 156 V 358 M294 156 H 306 M294 358 H 306" fill="none" stroke="var(--sv-ink)" stroke-opacity=".55" stroke-width="1.1"/>
+    <path d="M300 196 l-4 7 h8 z M300 320 l-4 -7 h8 z" fill="var(--sv-ink)" opacity=".55"/>
   </g>
-  <g class="fade" style="--fi:460ms"><circle cx="162" cy="226" r="11.5" fill="#7C5E26" stroke="#FBF8F1" stroke-width="1.6"/><text x="162" y="229.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="#FBF8F1">01</text></g><g class="fade" style="--fi:460ms"><circle cx="300" cy="252" r="11.5" fill="#7C5E26" stroke="#FBF8F1" stroke-width="1.6"/><text x="300" y="255.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="#FBF8F1">02</text></g><g class="fade" style="--fi:460ms"><circle cx="220" cy="334" r="11.5" fill="#7C5E26" stroke="#FBF8F1" stroke-width="1.6"/><text x="220" y="337.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="#FBF8F1">03</text></g><g class="fade" style="--fi:460ms"><circle cx="160" cy="356" r="11.5" fill="#7C5E26" stroke="#FBF8F1" stroke-width="1.6"/><text x="160" y="359.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="#FBF8F1">04</text></g>
-  <path d="M362 62 H 410" stroke="#17150F" stroke-opacity=".3" stroke-width="1.1" fill="none"/><circle cx="362" cy="62" r="2.6" fill="#17150F" fill-opacity=".45"/><path d="M362 156 H 410" stroke="#17150F" stroke-opacity=".3" stroke-width="1.1" fill="none"/><circle cx="362" cy="156" r="2.6" fill="#17150F" fill-opacity=".45"/><path d="M362 250 H 410" stroke="#17150F" stroke-opacity=".3" stroke-width="1.1" fill="none"/><circle cx="362" cy="250" r="2.6" fill="#17150F" fill-opacity=".45"/><path d="M362 344 H 410" stroke="#17150F" stroke-opacity=".3" stroke-width="1.1" fill="none"/><circle cx="362" cy="344" r="2.6" fill="#17150F" fill-opacity=".45"/>
-  <g class="fade" style="--fi:700ms"><rect x="416" y="22" width="482" height="80" rx="8" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".22"/><text x="434" y="50" class="sm" font-size="9" letter-spacing="1.2" fill="#7C5E26">01</text><text x="462" y="52" class="ss" font-size="19" fill="#17150F">Logo</text><text x="434" y="76" class="sn" font-size="12.6" fill="#2B271E">Proporzioni, posizione, tipo di lavorazione.</text><text x="434" y="93" class="sn" font-size="12.6" fill="#2B271E">Stampa, ricamo o patch: si vede a colpo d'occhio.</text></g><g class="fade" style="--fi:700ms"><rect x="416" y="116" width="482" height="80" rx="8" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".22"/><text x="434" y="144" class="sm" font-size="9" letter-spacing="1.2" fill="#7C5E26">02</text><text x="462" y="146" class="ss" font-size="19" fill="#17150F">Misure</text><text x="434" y="170" class="sn" font-size="12.6" fill="#2B271E">Confronta le misure del magazzino con la scheda</text><text x="434" y="187" class="sn" font-size="12.6" fill="#2B271E">del seller: se non tornano, chiedi prima di approvare.</text></g><g class="fade" style="--fi:700ms"><rect x="416" y="210" width="482" height="80" rx="8" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".22"/><text x="434" y="238" class="sm" font-size="9" letter-spacing="1.2" fill="#7C5E26">03</text><text x="462" y="240" class="ss" font-size="19" fill="#17150F">Cuciture</text><text x="434" y="264" class="sn" font-size="12.6" fill="#2B271E">Fili tirati, punti irregolari, simmetria.</text><text x="434" y="281" class="sn" font-size="12.6" fill="#2B271E">Guarda l'interno: è dove si nascondono i difetti.</text></g><g class="fade" style="--fi:700ms"><rect x="416" y="304" width="482" height="80" rx="8" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".22"/><text x="434" y="332" class="sm" font-size="9" letter-spacing="1.2" fill="#7C5E26">04</text><text x="462" y="334" class="ss" font-size="19" fill="#17150F">Tag</text><text x="434" y="358" class="sn" font-size="12.6" fill="#2B271E">Etichette, taglia, lavaggio. Un tag sbagliato</text><text x="434" y="375" class="sn" font-size="12.6" fill="#2B271E">è la prova di un batch diverso da quello promesso.</text></g>
+  <g class="fade" style="--fi:460ms"><circle cx="162" cy="226" r="11.5" fill="var(--sv-pin)" stroke="var(--sv-paper)" stroke-width="1.6"/><text x="162" y="229.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="var(--sv-on-acc)">01</text></g><g class="fade" style="--fi:460ms"><circle cx="300" cy="252" r="11.5" fill="var(--sv-pin)" stroke="var(--sv-paper)" stroke-width="1.6"/><text x="300" y="255.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="var(--sv-on-acc)">02</text></g><g class="fade" style="--fi:460ms"><circle cx="220" cy="334" r="11.5" fill="var(--sv-pin)" stroke="var(--sv-paper)" stroke-width="1.6"/><text x="220" y="337.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="var(--sv-on-acc)">03</text></g><g class="fade" style="--fi:460ms"><circle cx="160" cy="356" r="11.5" fill="var(--sv-pin)" stroke="var(--sv-paper)" stroke-width="1.6"/><text x="160" y="359.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="var(--sv-on-acc)">04</text></g>
+  <path d="M362 62 H 410" stroke="var(--sv-ink)" stroke-opacity=".3" stroke-width="1.1" fill="none"/><circle cx="362" cy="62" r="2.6" fill="var(--sv-ink)" fill-opacity=".45"/><path d="M362 156 H 410" stroke="var(--sv-ink)" stroke-opacity=".3" stroke-width="1.1" fill="none"/><circle cx="362" cy="156" r="2.6" fill="var(--sv-ink)" fill-opacity=".45"/><path d="M362 250 H 410" stroke="var(--sv-ink)" stroke-opacity=".3" stroke-width="1.1" fill="none"/><circle cx="362" cy="250" r="2.6" fill="var(--sv-ink)" fill-opacity=".45"/><path d="M362 344 H 410" stroke="var(--sv-ink)" stroke-opacity=".3" stroke-width="1.1" fill="none"/><circle cx="362" cy="344" r="2.6" fill="var(--sv-ink)" fill-opacity=".45"/>
+  <g class="fade" style="--fi:700ms"><rect x="416" y="22" width="482" height="80" rx="8" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".22"/><text x="434" y="50" class="sm" font-size="9" letter-spacing="1.2" fill="var(--sv-amber)">01</text><text x="462" y="52" class="ss" font-size="19" fill="var(--sv-ink)">Logo</text><text x="434" y="76" class="sn" font-size="12.6" fill="var(--sv-ink-2)">Proporzioni, posizione, tipo di lavorazione.</text><text x="434" y="93" class="sn" font-size="12.6" fill="var(--sv-ink-2)">Stampa, ricamo o patch: si vede a colpo d'occhio.</text></g><g class="fade" style="--fi:700ms"><rect x="416" y="116" width="482" height="80" rx="8" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".22"/><text x="434" y="144" class="sm" font-size="9" letter-spacing="1.2" fill="var(--sv-amber)">02</text><text x="462" y="146" class="ss" font-size="19" fill="var(--sv-ink)">Misure</text><text x="434" y="170" class="sn" font-size="12.6" fill="var(--sv-ink-2)">Confronta le misure del magazzino con la scheda</text><text x="434" y="187" class="sn" font-size="12.6" fill="var(--sv-ink-2)">del seller: se non tornano, chiedi prima di approvare.</text></g><g class="fade" style="--fi:700ms"><rect x="416" y="210" width="482" height="80" rx="8" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".22"/><text x="434" y="238" class="sm" font-size="9" letter-spacing="1.2" fill="var(--sv-amber)">03</text><text x="462" y="240" class="ss" font-size="19" fill="var(--sv-ink)">Cuciture</text><text x="434" y="264" class="sn" font-size="12.6" fill="var(--sv-ink-2)">Fili tirati, punti irregolari, simmetria.</text><text x="434" y="281" class="sn" font-size="12.6" fill="var(--sv-ink-2)">Guarda l'interno: è dove si nascondono i difetti.</text></g><g class="fade" style="--fi:700ms"><rect x="416" y="304" width="482" height="80" rx="8" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".22"/><text x="434" y="332" class="sm" font-size="9" letter-spacing="1.2" fill="var(--sv-amber)">04</text><text x="462" y="334" class="ss" font-size="19" fill="var(--sv-ink)">Tag</text><text x="434" y="358" class="sn" font-size="12.6" fill="var(--sv-ink-2)">Etichette, taglia, lavaggio. Un tag sbagliato</text><text x="434" y="375" class="sn" font-size="12.6" fill="var(--sv-ink-2)">è la prova di un batch diverso da quello promesso.</text></g>
   <g class="fade" style="--fi:900ms">
-    <rect x="416" y="398" width="228" height="44" rx="22" fill="#5C6C49"/>
-    <text x="530" y="425" text-anchor="middle" class="sn" font-size="13.2" font-weight="600" fill="#F7F6EE">GL · approva</text>
-    <rect x="656" y="398" width="242" height="44" rx="22" fill="#8C2E22"/>
-    <text x="777" y="425" text-anchor="middle" class="sn" font-size="13.2" font-weight="600" fill="#FBF6EC">RL · rifiuta</text>
+    <rect x="416" y="398" width="228" height="44" rx="22" fill="var(--sv-olive)"/>
+    <text x="530" y="425" text-anchor="middle" class="sn" font-size="13.2" font-weight="600" fill="var(--sv-on-olive)">GL · approva</text>
+    <rect x="656" y="398" width="242" height="44" rx="22" fill="var(--sv-red)"/>
+    <text x="777" y="425" text-anchor="middle" class="sn" font-size="13.2" font-weight="600" fill="var(--sv-on-red)">RL · rifiuta</text>
   </g>
 </svg><svg class="qc-m" viewBox="0 0 340 612" role="img" aria-label="Esempio illustrativo di foto QC: una felpa dentro la cornice delle foto del magazzino. Quattro pin numerati indicano le zone da controllare: 1 logo, 2 misure, 3 cuciture, 4 tag. Sotto, due pulsanti: GL approva e RL rifiuta.">
-  <rect x="0" y="0" width="340" height="400" rx="14" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".45" stroke-width="1.2"/>
-  <path d="M0 14 a14 14 0 0 1 14 -14 h312 a14 14 0 0 1 14 14 v26 h-340 z" fill="#17150F"/>
-  <text x="14" y="25" class="sm" font-size="8.6" letter-spacing="1.3" fill="#F5F1E8">FOTO QC · MAGAZZINO</text>
-  <circle cx="310" cy="20" r="3" fill="#C9A25C" opacity=".85"/>
-  <circle cx="300" cy="20" r="3" fill="#C9A25C" opacity=".5"/>
-  <circle cx="290" cy="20" r="3" fill="#C9A25C" opacity=".3"/>
+  <rect x="0" y="0" width="340" height="400" rx="14" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".45" stroke-width="1.2"/>
+  <path d="M0 14 a14 14 0 0 1 14 -14 h312 a14 14 0 0 1 14 14 v26 h-340 z" fill="var(--sv-ink)"/>
+  <text x="14" y="25" class="sm" font-size="8.6" letter-spacing="1.3" fill="var(--sv-on-ink)">FOTO QC · MAGAZZINO</text>
+  <circle cx="310" cy="20" r="3" fill="var(--sv-gold)" opacity=".85"/>
+  <circle cx="300" cy="20" r="3" fill="var(--sv-gold)" opacity=".5"/>
+  <circle cx="290" cy="20" r="3" fill="var(--sv-gold)" opacity=".3"/>
   <g transform="translate(-20 0)">
       <g class="fade" style="--fi:120ms">
-    <path d="M140 178 L114 196 Q106 202 107 212 L98 318 Q97 332 111 334 L140 336 Z" fill="#E6DECB" stroke="#17150F" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M240 178 L266 196 Q274 202 273 212 L282 318 Q283 332 269 334 L240 336 Z" fill="#E6DECB" stroke="#17150F" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M99 316 L138 320 M281 316 L242 320" stroke="#17150F" stroke-opacity=".5" stroke-width="1.1"/>
-    <path d="M140 170 C140 128 162 114 190 114 C218 114 240 128 240 170 Z" fill="#EAE2D0" stroke="#17150F" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M140 182 Q140 170 152 170 L228 170 Q240 170 240 182 L240 352 Q240 366 228 366 L152 366 Q140 366 140 352 Z" fill="#EDE6D6" stroke="#17150F" stroke-width="1.4" stroke-linejoin="round"/>
-    <ellipse cx="190" cy="168" rx="27" ry="14" fill="#FBF8F1" stroke="#17150F" stroke-width="1.2"/>
-    <path d="M150 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M158 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M166 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M174 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M182 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M190 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M198 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M206 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M214 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M222 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/><path d="M230 354 V 365" stroke="#17150F" stroke-opacity=".2" stroke-width="1"/>
-    <path d="M179 180 L177 218 M201 180 L203 218" stroke="#17150F" stroke-width="1.3" stroke-linecap="round"/>
-    <circle cx="177" cy="220" r="2.2" fill="#17150F"/><circle cx="203" cy="220" r="2.2" fill="#17150F"/>
-    <path d="M160 292 L220 292 L212 338 Q190 342 168 338 Z" fill="none" stroke="#17150F" stroke-width="1.2" stroke-linejoin="round"/>
-    <rect x="150" y="214" width="24" height="24" rx="3" fill="#A9823F" opacity=".45"/>
-    <path d="M166 366 v13 q0 3 3 3 h8 q3 0 3 -3 v-13 z" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".6" stroke-width="1"/>
-    <path d="M170 372 h6 M170 376 h6" stroke="#17150F" stroke-opacity=".35" stroke-width="1"/>
+    <path d="M140 178 L114 196 Q106 202 107 212 L98 318 Q97 332 111 334 L140 336 Z" fill="var(--sv-g1)" stroke="var(--sv-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M240 178 L266 196 Q274 202 273 212 L282 318 Q283 332 269 334 L240 336 Z" fill="var(--sv-g1)" stroke="var(--sv-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M99 316 L138 320 M281 316 L242 320" stroke="var(--sv-ink)" stroke-opacity=".5" stroke-width="1.1"/>
+    <path d="M140 170 C140 128 162 114 190 114 C218 114 240 128 240 170 Z" fill="var(--sv-g2)" stroke="var(--sv-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M140 182 Q140 170 152 170 L228 170 Q240 170 240 182 L240 352 Q240 366 228 366 L152 366 Q140 366 140 352 Z" fill="var(--sv-g3)" stroke="var(--sv-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+    <ellipse cx="190" cy="168" rx="27" ry="14" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-width="1.2"/>
+    <path d="M150 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M158 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M166 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M174 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M182 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M190 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M198 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M206 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M214 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M222 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/><path d="M230 354 V 365" stroke="var(--sv-ink)" stroke-opacity=".2" stroke-width="1"/>
+    <path d="M179 180 L177 218 M201 180 L203 218" stroke="var(--sv-ink)" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="177" cy="220" r="2.2" fill="var(--sv-ink)"/><circle cx="203" cy="220" r="2.2" fill="var(--sv-ink)"/>
+    <path d="M160 292 L220 292 L212 338 Q190 342 168 338 Z" fill="none" stroke="var(--sv-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="150" y="214" width="24" height="24" rx="3" fill="var(--sv-gold-d)" opacity=".45"/>
+    <path d="M166 366 v13 q0 3 3 3 h8 q3 0 3 -3 v-13 z" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".6" stroke-width="1"/>
+    <path d="M170 372 h6 M170 376 h6" stroke="var(--sv-ink)" stroke-opacity=".35" stroke-width="1"/>
   </g>
       <g class="fade" style="--fi:420ms">
-    <path d="M300 156 V 358 M294 156 H 306 M294 358 H 306" fill="none" stroke="#17150F" stroke-opacity=".55" stroke-width="1.1"/>
-    <path d="M300 196 l-4 7 h8 z M300 320 l-4 -7 h8 z" fill="#17150F" opacity=".55"/>
+    <path d="M300 156 V 358 M294 156 H 306 M294 358 H 306" fill="none" stroke="var(--sv-ink)" stroke-opacity=".55" stroke-width="1.1"/>
+    <path d="M300 196 l-4 7 h8 z M300 320 l-4 -7 h8 z" fill="var(--sv-ink)" opacity=".55"/>
   </g>
-    <g class="fade" style="--fi:460ms"><circle cx="162" cy="226" r="11.5" fill="#7C5E26" stroke="#FBF8F1" stroke-width="1.6"/><text x="162" y="229.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="#FBF8F1">01</text></g><g class="fade" style="--fi:460ms"><circle cx="300" cy="252" r="11.5" fill="#7C5E26" stroke="#FBF8F1" stroke-width="1.6"/><text x="300" y="255.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="#FBF8F1">02</text></g><g class="fade" style="--fi:460ms"><circle cx="220" cy="334" r="11.5" fill="#7C5E26" stroke="#FBF8F1" stroke-width="1.6"/><text x="220" y="337.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="#FBF8F1">03</text></g><g class="fade" style="--fi:460ms"><circle cx="160" cy="356" r="11.5" fill="#7C5E26" stroke="#FBF8F1" stroke-width="1.6"/><text x="160" y="359.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="#FBF8F1">04</text></g>
+    <g class="fade" style="--fi:460ms"><circle cx="162" cy="226" r="11.5" fill="var(--sv-pin)" stroke="var(--sv-paper)" stroke-width="1.6"/><text x="162" y="229.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="var(--sv-on-acc)">01</text></g><g class="fade" style="--fi:460ms"><circle cx="300" cy="252" r="11.5" fill="var(--sv-pin)" stroke="var(--sv-paper)" stroke-width="1.6"/><text x="300" y="255.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="var(--sv-on-acc)">02</text></g><g class="fade" style="--fi:460ms"><circle cx="220" cy="334" r="11.5" fill="var(--sv-pin)" stroke="var(--sv-paper)" stroke-width="1.6"/><text x="220" y="337.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="var(--sv-on-acc)">03</text></g><g class="fade" style="--fi:460ms"><circle cx="160" cy="356" r="11.5" fill="var(--sv-pin)" stroke="var(--sv-paper)" stroke-width="1.6"/><text x="160" y="359.4" text-anchor="middle" class="sn" font-size="9.4" font-weight="700" fill="var(--sv-on-acc)">04</text></g>
   </g>
-  <text x="4" y="434" class="sm" font-size="9.6" letter-spacing="1.1" fill="#7C5E26">01</text><text x="28" y="435" class="ss" font-size="16.5" fill="#17150F">Logo</text><text x="122" y="434" class="sn" font-size="11.6" fill="#2B271E">Proporzioni, posizione, lavorazione</text><path d="M0 446 H 340" stroke="#17150F" stroke-opacity=".14" stroke-width="1"/><text x="4" y="466" class="sm" font-size="9.6" letter-spacing="1.1" fill="#7C5E26">02</text><text x="28" y="467" class="ss" font-size="16.5" fill="#17150F">Misure</text><text x="122" y="466" class="sn" font-size="11.6" fill="#2B271E">Confronta con la scheda del seller</text><path d="M0 478 H 340" stroke="#17150F" stroke-opacity=".14" stroke-width="1"/><text x="4" y="498" class="sm" font-size="9.6" letter-spacing="1.1" fill="#7C5E26">03</text><text x="28" y="499" class="ss" font-size="16.5" fill="#17150F">Cuciture</text><text x="122" y="498" class="sn" font-size="11.6" fill="#2B271E">Fili, punti, interno, simmetria</text><path d="M0 510 H 340" stroke="#17150F" stroke-opacity=".14" stroke-width="1"/><text x="4" y="530" class="sm" font-size="9.6" letter-spacing="1.1" fill="#7C5E26">04</text><text x="28" y="531" class="ss" font-size="16.5" fill="#17150F">Tag</text><text x="122" y="530" class="sn" font-size="11.6" fill="#2B271E">Etichette, taglia, lavaggio</text><path d="M0 542 H 340" stroke="#17150F" stroke-opacity=".14" stroke-width="1"/>
+  <text x="4" y="434" class="sm" font-size="9.6" letter-spacing="1.1" fill="var(--sv-amber)">01</text><text x="28" y="435" class="ss" font-size="16.5" fill="var(--sv-ink)">Logo</text><text x="122" y="434" class="sn" font-size="11.6" fill="var(--sv-ink-2)">Proporzioni, posizione, lavorazione</text><path d="M0 446 H 340" stroke="var(--sv-ink)" stroke-opacity=".14" stroke-width="1"/><text x="4" y="466" class="sm" font-size="9.6" letter-spacing="1.1" fill="var(--sv-amber)">02</text><text x="28" y="467" class="ss" font-size="16.5" fill="var(--sv-ink)">Misure</text><text x="122" y="466" class="sn" font-size="11.6" fill="var(--sv-ink-2)">Confronta con la scheda del seller</text><path d="M0 478 H 340" stroke="var(--sv-ink)" stroke-opacity=".14" stroke-width="1"/><text x="4" y="498" class="sm" font-size="9.6" letter-spacing="1.1" fill="var(--sv-amber)">03</text><text x="28" y="499" class="ss" font-size="16.5" fill="var(--sv-ink)">Cuciture</text><text x="122" y="498" class="sn" font-size="11.6" fill="var(--sv-ink-2)">Fili, punti, interno, simmetria</text><path d="M0 510 H 340" stroke="var(--sv-ink)" stroke-opacity=".14" stroke-width="1"/><text x="4" y="530" class="sm" font-size="9.6" letter-spacing="1.1" fill="var(--sv-amber)">04</text><text x="28" y="531" class="ss" font-size="16.5" fill="var(--sv-ink)">Tag</text><text x="122" y="530" class="sn" font-size="11.6" fill="var(--sv-ink-2)">Etichette, taglia, lavaggio</text><path d="M0 542 H 340" stroke="var(--sv-ink)" stroke-opacity=".14" stroke-width="1"/>
   <g>
-    <rect x="0" y="558" width="163" height="44" rx="22" fill="#5C6C49"/>
-    <text x="81" y="585" text-anchor="middle" class="sn" font-size="12.4" font-weight="600" fill="#F7F6EE">GL · approva</text>
-    <rect x="177" y="558" width="163" height="44" rx="22" fill="#8C2E22"/>
-    <text x="258" y="585" text-anchor="middle" class="sn" font-size="12.4" font-weight="600" fill="#FBF6EC">RL · rifiuta</text>
+    <rect x="0" y="558" width="163" height="44" rx="22" fill="var(--sv-olive)"/>
+    <text x="81" y="585" text-anchor="middle" class="sn" font-size="12.4" font-weight="600" fill="var(--sv-on-olive)">GL · approva</text>
+    <rect x="177" y="558" width="163" height="44" rx="22" fill="var(--sv-red)"/>
+    <text x="258" y="585" text-anchor="middle" class="sn" font-size="12.4" font-weight="600" fill="var(--sv-on-red)">RL · rifiuta</text>
   </g>
 </svg></div><figcaption class="figcap">Fig. 2 · Esempio illustrativo di una foto QC: le quattro zone da controllare e la decisione GL / RL.</figcaption></figure>
 <div class="blk"><p class="blk-title">Le quattro cose da guardare</p><div class="cards cols-4"><article class="card reveal" style="--d:0ms"><p class="card-k">01</p><h3 class="card-t">Logo</h3><p>Proporzioni, posizione, tipo di lavorazione (stampa, ricamo, patch). Un logo decentrato o con caratteri sbagliati si vede a colpo d'occhio.</p></article><article class="card reveal" style="--d:60ms"><p class="card-k">02</p><h3 class="card-t">Misure</h3><p>Confronta le misure del magazzino con la scheda del seller. Se il capo è più corto o più largo del dichiarato, chiedi prima di approvare.</p></article><article class="card reveal" style="--d:120ms"><p class="card-k">03</p><h3 class="card-t">Cuciture</h3><p>Fili tirati, punti irregolari, cuciture asimmetriche. Guarda l'interno: è dove i difetti si nascondono.</p></article><article class="card reveal" style="--d:180ms"><p class="card-k">04</p><h3 class="card-t">Tag</h3><p>Etichette, taglia, lavaggio. Un tag sbagliato è un dettaglio piccolo, ma è anche la prova che il capo è di un batch diverso da quello promesso.</p></article></div></div>
@@ -825,20 +1072,20 @@ details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
   <div class="chap-blocks">
 <div class="blk reveal"><p>Dopo il GL il pacco esce dal magazzino e diventa un pacco come tutti gli altri: un peso, un valore dichiarato, una linea di trasporto, un paese di destinazione. Tutto ciò che succede da qui in avanti dipende da fattori che non sono né del seller né dell'agente.</p></div>
 <figure class="blk fig reveal"><div class="fig-frame"><svg class="rt-d" viewBox="0 0 920 186" role="img" aria-label="Le tappe del pacco: magazzino dell&#x27;agente, linea di spedizione, dogana, casa. Dal confine in poi il controllo non è più né del seller né dell&#x27;agente.">
-  <path class="draw" pathLength="1" d="M110 96 H 800" fill="none" stroke="#17150F" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="1" style="--fd:80ms"/>
-  <path d="M640 34 H 884" stroke="#8C2E22" stroke-opacity=".45" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="640" y="26" class="sm" font-size="8.6" letter-spacing="1.2" fill="#8C2E22">DA QUI IN POI NON CONTROLLI</text>
-  <circle cx="110" cy="96" r="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".55" stroke-width="1.2"/><circle cx="110" cy="96" r="4" fill="#17150F"/><circle cx="340" cy="96" r="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".55" stroke-width="1.2"/><circle cx="340" cy="96" r="4" fill="#A9823F"/><circle cx="570" cy="96" r="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".55" stroke-width="1.2"/><circle cx="570" cy="96" r="4" fill="#8C2E22"/><circle cx="800" cy="96" r="10" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".55" stroke-width="1.2"/><circle cx="800" cy="96" r="4" fill="#5C6C49"/>
-  <text x="110" y="58" text-anchor="middle" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">01</text><text x="110" y="136" text-anchor="middle" class="ss" font-size="19" fill="#17150F">Magazzino</text><text x="110" y="156" text-anchor="middle" class="sm" font-size="8.8" letter-spacing=".4" fill="#5F594B">foto QC · GL / RL</text><text x="340" y="58" text-anchor="middle" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">02</text><text x="340" y="136" text-anchor="middle" class="ss" font-size="19" fill="#17150F">Linea</text><text x="340" y="156" text-anchor="middle" class="sm" font-size="8.8" letter-spacing=".4" fill="#5F594B">scelta dell'agente</text><text x="570" y="58" text-anchor="middle" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">03</text><text x="570" y="136" text-anchor="middle" class="ss" font-size="19" fill="#17150F">Dogana</text><text x="570" y="156" text-anchor="middle" class="sm" font-size="8.8" letter-spacing=".4" fill="#5F594B">controlli, fermi</text><text x="800" y="58" text-anchor="middle" class="sm" font-size="8.6" letter-spacing="1.2" fill="#7C5E26">04</text><text x="800" y="136" text-anchor="middle" class="ss" font-size="19" fill="#17150F">Casa</text><text x="800" y="156" text-anchor="middle" class="sm" font-size="8.8" letter-spacing=".4" fill="#5F594B">fine della corsa</text>
+  <path class="draw" pathLength="1" d="M110 96 H 800" fill="none" stroke="var(--sv-ink)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="1" style="--fd:80ms"/>
+  <path d="M640 34 H 884" stroke="var(--sv-red)" stroke-opacity=".45" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="640" y="26" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-red)">DA QUI IN POI NON CONTROLLI</text>
+  <circle cx="110" cy="96" r="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".55" stroke-width="1.2"/><circle cx="110" cy="96" r="4" fill="var(--sv-ink)"/><circle cx="340" cy="96" r="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".55" stroke-width="1.2"/><circle cx="340" cy="96" r="4" fill="var(--sv-gold-d)"/><circle cx="570" cy="96" r="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".55" stroke-width="1.2"/><circle cx="570" cy="96" r="4" fill="var(--sv-red)"/><circle cx="800" cy="96" r="10" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".55" stroke-width="1.2"/><circle cx="800" cy="96" r="4" fill="var(--sv-olive)"/>
+  <text x="110" y="58" text-anchor="middle" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">01</text><text x="110" y="136" text-anchor="middle" class="ss" font-size="19" fill="var(--sv-ink)">Magazzino</text><text x="110" y="156" text-anchor="middle" class="sm" font-size="8.8" letter-spacing=".4" fill="var(--sv-muted)">foto QC · GL / RL</text><text x="340" y="58" text-anchor="middle" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">02</text><text x="340" y="136" text-anchor="middle" class="ss" font-size="19" fill="var(--sv-ink)">Linea</text><text x="340" y="156" text-anchor="middle" class="sm" font-size="8.8" letter-spacing=".4" fill="var(--sv-muted)">scelta dell'agente</text><text x="570" y="58" text-anchor="middle" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">03</text><text x="570" y="136" text-anchor="middle" class="ss" font-size="19" fill="var(--sv-ink)">Dogana</text><text x="570" y="156" text-anchor="middle" class="sm" font-size="8.8" letter-spacing=".4" fill="var(--sv-muted)">controlli, fermi</text><text x="800" y="58" text-anchor="middle" class="sm" font-size="8.6" letter-spacing="1.2" fill="var(--sv-amber)">04</text><text x="800" y="136" text-anchor="middle" class="ss" font-size="19" fill="var(--sv-ink)">Casa</text><text x="800" y="156" text-anchor="middle" class="sm" font-size="8.8" letter-spacing=".4" fill="var(--sv-muted)">fine della corsa</text>
   <g class="fade" style="--fi:820ms">
-    <rect x="222" y="80" width="26" height="20" rx="2" fill="#E7D9BE" stroke="#17150F" stroke-opacity=".55" stroke-width="1.1"/>
-    <path d="M235 80 V 100 M222 88 H 248" stroke="#C9A25C" stroke-width="2"/>
+    <rect x="222" y="80" width="26" height="20" rx="2" fill="var(--sv-kraft-3)" stroke="var(--sv-ink)" stroke-opacity=".55" stroke-width="1.1"/>
+    <path d="M235 80 V 100 M222 88 H 248" stroke="var(--sv-gold)" stroke-width="2"/>
   </g>
 </svg><svg class="rt-m" viewBox="0 0 340 344" role="img" aria-label="Le tappe del pacco: magazzino dell&#x27;agente, linea di spedizione, dogana, casa. Dal confine in poi il controllo non è più né del seller né dell&#x27;agente.">
-  <path class="draw" pathLength="1" d="M24 44 V 190" fill="none" stroke="#17150F" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="1" style="--fd:80ms"/>
-  <path class="draw" pathLength="1" d="M24 190 V 300" fill="none" stroke="#8C2E22" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="1" style="--fd:420ms"/>
-  <text x="46" y="200" class="sm" font-size="8.6" letter-spacing="1" fill="#8C2E22">DA QUI IN POI NON CONTROLLI</text>
-  <circle cx="24" cy="44" r="9" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".55" stroke-width="1.2"/><circle cx="24" cy="44" r="3.6" fill="#17150F"/><text x="46" y="40" class="sm" font-size="8.6" letter-spacing="1.1" fill="#7C5E26">01</text><text x="46" y="58" class="ss" font-size="19.5" fill="#17150F">Magazzino</text><text x="46" y="75" class="sm" font-size="9" letter-spacing=".4" fill="#5F594B">foto QC · GL / RL</text><circle cx="24" cy="126" r="9" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".55" stroke-width="1.2"/><circle cx="24" cy="126" r="3.6" fill="#A9823F"/><text x="46" y="122" class="sm" font-size="8.6" letter-spacing="1.1" fill="#7C5E26">02</text><text x="46" y="140" class="ss" font-size="19.5" fill="#17150F">Linea</text><text x="46" y="157" class="sm" font-size="9" letter-spacing=".4" fill="#5F594B">scelta dell'agente</text><circle cx="24" cy="222" r="9" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".55" stroke-width="1.2"/><circle cx="24" cy="222" r="3.6" fill="#8C2E22"/><text x="46" y="218" class="sm" font-size="8.6" letter-spacing="1.1" fill="#7C5E26">03</text><text x="46" y="236" class="ss" font-size="19.5" fill="#17150F">Dogana</text><text x="46" y="253" class="sm" font-size="9" letter-spacing=".4" fill="#5F594B">controlli, fermi</text><circle cx="24" cy="300" r="9" fill="#FBF8F1" stroke="#17150F" stroke-opacity=".55" stroke-width="1.2"/><circle cx="24" cy="300" r="3.6" fill="#5C6C49"/><text x="46" y="296" class="sm" font-size="8.6" letter-spacing="1.1" fill="#7C5E26">04</text><text x="46" y="314" class="ss" font-size="19.5" fill="#17150F">Casa</text><text x="46" y="331" class="sm" font-size="9" letter-spacing=".4" fill="#5F594B">fine della corsa</text>
+  <path class="draw" pathLength="1" d="M24 44 V 190" fill="none" stroke="var(--sv-ink)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="1" style="--fd:80ms"/>
+  <path class="draw" pathLength="1" d="M24 190 V 300" fill="none" stroke="var(--sv-red)" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="1" style="--fd:420ms"/>
+  <text x="46" y="200" class="sm" font-size="8.6" letter-spacing="1" fill="var(--sv-red)">DA QUI IN POI NON CONTROLLI</text>
+  <circle cx="24" cy="44" r="9" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".55" stroke-width="1.2"/><circle cx="24" cy="44" r="3.6" fill="var(--sv-ink)"/><text x="46" y="40" class="sm" font-size="8.6" letter-spacing="1.1" fill="var(--sv-amber)">01</text><text x="46" y="58" class="ss" font-size="19.5" fill="var(--sv-ink)">Magazzino</text><text x="46" y="75" class="sm" font-size="9" letter-spacing=".4" fill="var(--sv-muted)">foto QC · GL / RL</text><circle cx="24" cy="126" r="9" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".55" stroke-width="1.2"/><circle cx="24" cy="126" r="3.6" fill="var(--sv-gold-d)"/><text x="46" y="122" class="sm" font-size="8.6" letter-spacing="1.1" fill="var(--sv-amber)">02</text><text x="46" y="140" class="ss" font-size="19.5" fill="var(--sv-ink)">Linea</text><text x="46" y="157" class="sm" font-size="9" letter-spacing=".4" fill="var(--sv-muted)">scelta dell'agente</text><circle cx="24" cy="222" r="9" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".55" stroke-width="1.2"/><circle cx="24" cy="222" r="3.6" fill="var(--sv-red)"/><text x="46" y="218" class="sm" font-size="8.6" letter-spacing="1.1" fill="var(--sv-amber)">03</text><text x="46" y="236" class="ss" font-size="19.5" fill="var(--sv-ink)">Dogana</text><text x="46" y="253" class="sm" font-size="9" letter-spacing=".4" fill="var(--sv-muted)">controlli, fermi</text><circle cx="24" cy="300" r="9" fill="var(--sv-paper)" stroke="var(--sv-ink)" stroke-opacity=".55" stroke-width="1.2"/><circle cx="24" cy="300" r="3.6" fill="var(--sv-olive)"/><text x="46" y="296" class="sm" font-size="8.6" letter-spacing="1.1" fill="var(--sv-amber)">04</text><text x="46" y="314" class="ss" font-size="19.5" fill="var(--sv-ink)">Casa</text><text x="46" y="331" class="sm" font-size="9" letter-spacing=".4" fill="var(--sv-muted)">fine della corsa</text>
 </svg></div><figcaption class="figcap">Fig. 3 · Le tappe del pacco. Nessuna linea è garantita: il disegno serve solo a sapere chi fa cosa.</figcaption></figure>
 <div class="blk"><div class="cards cols-3"><article class="card reveal" style="--d:0ms"><p class="card-k">Dichiarazione</p><h3 class="card-t">Declare / declaration</h3><p>Il valore dichiarato del pacco. È un dato che accompagna la spedizione: peso e contenuto cambiano da linea a linea. Il valore lo concordi in fase di spedizione secondo le regole dell'agente (da verificare in app).</p></article><article class="card reveal" style="--d:60ms"><p class="card-k">Trasporto</p><h3 class="card-t">La linea</h3><p>Ogni linea ha paesi serviti, limiti di peso e tipo di merce ammessa. Due linee dello stesso agente possono comportarsi in modo diverso. Confrontale nelle tabelle dell'agente: in questo manuale non troverai tariffe inventate.</p></article><article class="card reveal" style="--d:120ms"><p class="card-k">Confine</p><h3 class="card-t">Cosa può fermare un pacco</h3><p>La dogana può controllare, fermare o sequestrare (<em>seized</em>) un pacco. Le fonti consultate non danno regole, percentuali né tempi. Un pacco fermo può essere ispezionato o trattenuto: nessuno può dirti in anticipo cosa succederà.</p></article></div></div>
 <details class="fold" data-fold="1"><summary><span class="fold-k">Approfondisci: garanzie, caso italiano, cosa non trovi qui</span><span class="fold-s">tre schede di contorno</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fold-b">
@@ -854,11 +1101,11 @@ details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
     <div class="chap-body">
       <div class="chap-top"><p class="eyebrow"><span>Guardare prima di comprare</span></p><button class="copy-btn" type="button" data-copy="#c8" aria-label="Copia il link al capitolo 08: Video tutorial"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.6 9.4l2.8-2.8M5.2 6.9L3.9 8.2a2.3 2.3 0 003.2 3.2l1.3-1.3M10.8 9.1l1.3-1.3a2.3 2.3 0 00-3.2-3.2L7.6 5.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cb-t">Copia link</span></button></div>
       <h2 id="c8-t">Video tutorial</h2>
-      <p class="lede">Sedici video trovati con una ricerca del 16/12/2026: quattro in italiano, dodici in inglese. Titoli, canali e URL sono quelli dei risultati, anche quando un canale non era indicato.</p>
+      <p class="lede">Quattro video scelti tra sedici trovati il 16/12/2026: due in italiano e due in inglese, i più recenti e completi (data, durata e visualizzazioni verificate il 17/12/2026). Se non vuoi leggere il resto del tutorial, questi bastano per il primo ordine.</p>
     </div>
   </header>
   <div class="chap-blocks">
-<div class="blk reveal"><div class="vfilters" role="group" aria-label="Filtra i video per lingua"><button class="vchip" type="button" data-filter="all" aria-pressed="true">Tutti <span class="n">16</span></button><button class="vchip" type="button" data-filter="it" aria-pressed="false">Italiano <span class="n">4</span></button><button class="vchip" type="button" data-filter="en" aria-pressed="false">English <span class="n">12</span></button></div><p class="vcount" id="vcount" aria-live="polite">16 video mostrati</p><div class="vgrid"><article class="vcard reveal" data-lang="it" style="--d:0ms"><div class="vtop"><span class="lang lang-it">IT · Italiano</span><span class="vtopic">yupoo</span><span class="vyear">anno n.d.</span></div><h3 class="vtitle">Come comprare reps dalla Cina - Yupoo tutorial ITA</h3><p class="vwhy">Tutorial Yupoo in italiano.</p><p class="vmeta">Canale: (canale IT)<br>https://www.youtube.com/watch?v=4RRaD4TDZF0</p><a class="vlink" href="https://www.youtube.com/watch?v=4RRaD4TDZF0" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="it" style="--d:55ms"><div class="vtop"><span class="lang lang-it">IT · Italiano</span><span class="vtopic">yupoo</span><span class="vyear">anno 2024</span></div><h3 class="vtitle">ITALIAN TUTORIAL: How to buy from YUPOO! (FEBRUARY 2024)</h3><p class="vwhy">Tutorial Yupoo in italiano, canale attivo (22K visualizzazioni).</p><p class="vmeta">Canale: @tiagoxofficial<br>https://www.youtube.com/watch?v=8J5oBPV77Fw</p><a class="vlink" href="https://www.youtube.com/watch?v=8J5oBPV77Fw" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="it" style="--d:110ms"><div class="vtop"><span class="lang lang-it">IT · Italiano</span><span class="vtopic">agenti</span><span class="vyear">anno n.d.</span></div><h3 class="vtitle">La Migliore Alternativa a PandaBuy per Acquistare dalla Cina</h3><p class="vwhy">Panoramica in italiano su CNFans come alternativa a PandaBuy.</p><p class="vmeta">Canale: (canale IT)<br>https://www.youtube.com/watch?v=lSvzchhwxYg</p><a class="vlink" href="https://www.youtube.com/watch?v=lSvzchhwxYg" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="it" style="--d:165ms"><div class="vtop"><span class="lang lang-it">IT · Italiano</span><span class="vtopic">haul</span><span class="vyear">anno 2025</span></div><h3 class="vtitle">20KG MULEBUY HAUL NOVEMBRE 2025 (RALPH LAUREN, MERTA, MONCLER, TAOBAO FINDS)</h3><p class="vwhy">Haul reale in italiano con agente MuleBuy: utile per capire cosa arriva e i costi.</p><p class="vmeta">Canale: Thiago X<br>https://www.youtube.com/watch?v=8R1eWl8ftBc</p><a class="vlink" href="https://www.youtube.com/watch?v=8R1eWl8ftBc" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:0ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">agenti</span><span class="vyear">anno 2026</span></div><h3 class="vtitle">How to Use Agents in 2026 | Superbuy Tutorial + Free 560¥</h3><p class="vwhy">Tutorial Superbuy aggiornato al 2026, dall'ordine alla spedizione.</p><p class="vmeta">Canale: (canale non indicato nel risultato)<br>https://www.youtube.com/watch?v=dtRRpuYoAvM</p><a class="vlink" href="https://www.youtube.com/watch?v=dtRRpuYoAvM" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:55ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">agenti</span><span class="vyear">anno n.d.</span></div><h3 class="vtitle">How to Order on Superbuy (Step-by-Step Guide)</h3><p class="vwhy">Percorso passo-passo per il primo ordine su Superbuy.</p><p class="vmeta">Canale: (canale non indicato)<br>https://www.youtube.com/watch?v=GXVaFRxuSkw</p><a class="vlink" href="https://www.youtube.com/watch?v=GXVaFRxuSkw" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:110ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">agenti</span><span class="vyear">anno 2024</span></div><h3 class="vtitle">ALLCHINABUY STEP BY STEP TUTORIAL! (BEGINNERS GUIDE)</h3><p class="vwhy">Guida principiante ad AllChinaBuy (6:30, set 2024).</p><p class="vmeta">Canale: S1CKFIT<br>https://youtube.com/watch?v=yqZPeuWDqN8</p><a class="vlink" href="https://youtube.com/watch?v=yqZPeuWDqN8" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:165ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">yupoo</span><span class="vyear">anno n.d.</span></div><h3 class="vtitle">YUPOO TUTORIAL｜BEST WAY TO FIND ITEMS!!</h3><p class="vwhy">Spiega come trovare gli articoli nel catalogo Yupoo e ordinarli.</p><p class="vmeta">Canale: (canale AllChinaBuy)<br>https://youtube.com/watch?v=RDa2eTGn_5I</p><a class="vlink" href="https://youtube.com/watch?v=RDa2eTGn_5I" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:0ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">yupoo</span><span class="vyear">anno n.d.</span></div><h3 class="vtitle">How to Buy from Yupoo Using Cnfans – Full Step-by-Step Guide</h3><p class="vwhy">Dal link Yupoo all'ordine con CNFans, in 1:20.</p><p class="vmeta">Canale: Amir Tutorial<br>https://www.youtube.com/watch?v=c7Xg9Hn3e04</p><a class="vlink" href="https://www.youtube.com/watch?v=c7Xg9Hn3e04" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:55ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">primo acquisto</span><span class="vyear">anno 2026</span></div><h3 class="vtitle">How to Buy *1:1 REPS* on TAOBAO in 2026! (Best Tutorial + Guide)</h3><p class="vwhy">Spiegazione del ruolo dell'agente e del flusso completo nel 2026.</p><p class="vmeta">Canale: M Reviews<br>https://www.youtube.com/watch?v=POh60bCQiFg</p><a class="vlink" href="https://www.youtube.com/watch?v=POh60bCQiFg" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:110ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">agenti</span><span class="vyear">anno 2025</span></div><h3 class="vtitle">How to Buy *1:1 REPS* on CNFans in 2026! (Full Tutorial / Guide)</h3><p class="vwhy">Tutorial CNFans completo (8:36, ago 2025).</p><p class="vmeta">Canale: M Reviews<br>https://youtube.com/watch?v=WUrsMA_TMhc</p><a class="vlink" href="https://youtube.com/watch?v=WUrsMA_TMhc" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:165ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">community</span><span class="vyear">anno n.d.</span></div><h3 class="vtitle">THE DEFINITIVE R/FASHIONREPS TUTORIAL.</h3><p class="vwhy">Come usare il subreddit r/FashionReps per trovare e valutare gli articoli.</p><p class="vmeta">Canale: (canale non indicato)<br>https://www.youtube.com/watch?v=K8wjv5gZP60</p><a class="vlink" href="https://www.youtube.com/watch?v=K8wjv5gZP60" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:0ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">community</span><span class="vyear">anno n.d.</span></div><h3 class="vtitle">Community video: 'Explaining r/fashionreps and How to use it?'</h3><p class="vwhy">Come funziona la community: ricerca, flair, guide.</p><p class="vmeta">Canale: (canale non indicato)<br>https://www.youtube.com/watch?v=ibnjTtBVU8w</p><a class="vlink" href="https://www.youtube.com/watch?v=ibnjTtBVU8w" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:55ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">agenti</span><span class="vyear">anno n.d.</span></div><h3 class="vtitle">The BEST Method to Pick Your First Agent (short)</h3><p class="vwhy">Short su come scegliere il primo agente da principiante.</p><p class="vmeta">Canale: (canale non indicato)<br>https://www.youtube.com/shorts/6Ex8effz4cY</p><a class="vlink" href="https://www.youtube.com/shorts/6Ex8effz4cY" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:110ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">qc</span><span class="vyear">anno n.d.</span></div><h3 class="vtitle">Batch Breakdown (LJR, SK, H12, etc)</h3><p class="vwhy">Spiega cosa significa 'batch' per le sneakers e perche' conta.</p><p class="vmeta">Canale: (canale sneaker)<br>https://youtube.com/watch?v=aTXPgAvTVlQ</p><a class="vlink" href="https://youtube.com/watch?v=aTXPgAvTVlQ" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:165ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">spedizione</span><span class="vyear">anno 2026</span></div><h3 class="vtitle">Taobao Doesn't Ship to Italy 2026 — How Italians Order Anyway</h3><p class="vwhy">Spiega perche' serve l'agente per l'Italia e come si aggira il blocco Taobao (in inglese, contesto Italia).</p><p class="vmeta">Canale: China Shopping Guide<br>https://www.youtube.com/watch?v=-HUWci2EalY</p><a class="vlink" href="https://www.youtube.com/watch?v=-HUWci2EalY" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article></div></div><div class="blk reveal"><aside class="callout note"><p class="co-lab">Come sono stati scelti</p><div class="co-tx">Ricerca web del 16/12/2026 con query <code>site:youtube.com</code>: titoli, URL e canali sono quelli dei risultati. Dove il canale non era indicato non è stato inventato. La lingua è quella dichiarata nel file di ricerca: 4 video in italiano, 12 in inglese. I video in italiano sono in cima.</div></aside></div>
+<div class="blk reveal"><div class="vfilters" role="group" aria-label="Filtra i video per lingua"><button class="vchip" type="button" data-filter="all" aria-pressed="true">Tutti <span class="n">4</span></button><button class="vchip" type="button" data-filter="it" aria-pressed="false">Italiano <span class="n">2</span></button><button class="vchip" type="button" data-filter="en" aria-pressed="false">English <span class="n">2</span></button></div><p class="vcount" id="vcount" aria-live="polite">4 video mostrati</p><div class="vgrid"><article class="vcard reveal" data-lang="it" style="--d:0ms"><div class="vtop"><span class="lang lang-it">IT · Italiano</span><span class="vtopic">Tutorial completo</span><time class="vdate" datetime="2026-09-25">25 set 2026</time></div><h3 class="vtitle">Come comprare dalla Cina con USFans: tutorial completo ITA (passo dopo passo)</h3><p class="vwhy">Il più recente e il più lungo in italiano: parte da zero, mostra come cercare nei cataloghi, come leggere le foto QC del magazzino e come scegliere la spedizione. Consigliato a chi vuole seguire un ordine dall'inizio alla fine.</p><p class="vmeta"><span>Canale: <b>Astrofinds</b> · Agente: <b>USFans</b></span><span>22:29 · 8.714 visualizzazioni</span></p><a class="vlink" href="https://www.youtube.com/watch?v=J0RSGKKxCSY" target="_blank" rel="noopener noreferrer"><svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.4 3.1c0-.8.87-1.3 1.56-.88l7.14 4.32c.66.4.66 1.35 0 1.75l-7.14 4.32c-.69.42-1.56-.08-1.56-.88Z" fill="currentColor"/></svg>Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="it" style="--d:55ms"><div class="vtop"><span class="lang lang-it">IT · Italiano</span><span class="vtopic">Ordine + spedizione</span><time class="vdate" datetime="2025-11-06">6 nov 2025</time></div><h3 class="vtitle">COME ORDINARE SU MULEBUY (ORDINIAMO E SPEDIAMO INSIEME + TRUCCHI E CONSIGLI)</h3><p class="vwhy">Il video italiano più visto sul tema (68.000+ visualizzazioni): ordine e spedizione fatti insieme, con trucchi presi sul campo. Canale italiano ancora attivo nel 2026.</p><p class="vmeta"><span>Canale: <b>TiagoX</b> · Agente: <b>MuleBuy</b></span><span>16:53 · 68.796 visualizzazioni</span></p><a class="vlink" href="https://www.youtube.com/watch?v=_PJk93Tm5rE" target="_blank" rel="noopener noreferrer"><svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.4 3.1c0-.8.87-1.3 1.56-.88l7.14 4.32c.66.4.66 1.35 0 1.75l-7.14 4.32c-.69.42-1.56-.08-1.56-.88Z" fill="currentColor"/></svg>Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:110ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">Flusso completo</span><time class="vdate" datetime="2026-02-22">22 feb 2026</time></div><h3 class="vtitle">How to Buy *1:1 REPS* on TAOBAO in 2026! (Best Tutorial + Guide)</h3><p class="vwhy">Il più strutturato: capitoli espliciti (cos'è un agente, account, trovare gli articoli, comprare, stimare la spedizione, spedire). Buono per capire il vocabolario e il flusso in 9 minuti.</p><p class="vmeta"><span>Canale: <b>M Reviews</b> · Agente: <b>agente + Taobao</b></span><span>08:52 · 63.375 visualizzazioni</span></p><a class="vlink" href="https://www.youtube.com/watch?v=POh60bCQiFg" target="_blank" rel="noopener noreferrer"><svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.4 3.1c0-.8.87-1.3 1.56-.88l7.14 4.32c.66.4.66 1.35 0 1.75l-7.14 4.32c-.69.42-1.56-.08-1.56-.88Z" fill="currentColor"/></svg>Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="vcard reveal" data-lang="en" style="--d:165ms"><div class="vtop"><span class="lang lang-en">EN · English</span><span class="vtopic">Agente passo-passo</span><time class="vdate" datetime="2026-04-23">23 apr 2026</time></div><h3 class="vtitle">How to Use Agents in 2026 | Superbuy Tutorial + Free 560¥</h3><p class="vwhy">Il più recente tra quelli su Superbuy: mostra il giro completo su un agente diverso dagli altri tre video, utile per confrontare interfacce e capire che il metodo è lo stesso.</p><p class="vmeta"><span>Canale: <b>Tommy</b> · Agente: <b>Superbuy</b></span><span>08:02 · 11.897 visualizzazioni</span></p><a class="vlink" href="https://www.youtube.com/watch?v=dtRRpuYoAvM" target="_blank" rel="noopener noreferrer"><svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.4 3.1c0-.8.87-1.3 1.56-.88l7.14 4.32c.66.4.66 1.35 0 1.75l-7.14 4.32c-.69.42-1.56-.08-1.56-.88Z" fill="currentColor"/></svg>Guarda su YouTube <svg class="ic-ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.4 2h5.6v5.6M10 2L5.2 6.8M8.4 6.9V10H2V3.6h3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article></div></div><div class="blk reveal"><aside class="callout note"><p class="co-lab">Come sono stati scelti</p><div class="co-tx">Selezione manuale dei 16 candidati trovati il 16/12/2026 con query <code>site:youtube.com</code>: l'archivio completo resta in <code>_ricerca/video-tutorial.json</code>. Criteri: due video per lingua, i più recenti (2026) e i più completi (ordine e spedizione), con struttura chiara. Data, durata e visualizzazioni sono state verificate sulla pagina YouTube il 17/12/2026.</div></aside></div>
   </div>
 </section>
 <section class="chap" id="c9" data-chap data-num="09" aria-labelledby="c9-t">
@@ -911,7 +1158,7 @@ details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-brand"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="#17150F"/><text x="14.5" y="22.5" text-anchor="middle" font-size="17" class="mast-mark">R</text><circle cx="25" cy="24" r="3" fill="#8C2E22"/></svg><div><b>Reps 101</b><span>Edizione 12/2026 · Fonti 16/12/2026</span></div></div>
+    <div class="foot-brand"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="var(--ink)"/><text x="14.5" y="22.5" text-anchor="middle" font-size="17" class="mast-mark">R</text><circle cx="25" cy="24" r="3" fill="var(--bordeaux)"/></svg><div><b>Reps 101</b><span>Edizione 12/2026 · Fonti 16/12/2026</span></div></div>
     <nav class="foot-nav" aria-label="Collegamenti finali">
       <a href="#c0">Torna su</a>
       <a href="../01-board-principianti/board-principianti.html">Board principianti</a>
@@ -963,6 +1210,40 @@ details[open] > .term-b,details[open] > .faq-b{animation:detIn .32s var(--ease)}
     }else{
       legacyCopy(t, ok, fail);
     }
+  }
+
+  /* ---------- tema: scuro di default, preferenza in localStorage ---------- */
+  var TKEY = "reps101-tema";
+  var rootEl = doc.documentElement;
+  var tbtn = $("#themeBtn");
+  var tmeta = doc.querySelector('meta[name="theme-color"]');
+  var TCOL = {"dark": "#14120E", "light": "#F5F1E8"};
+  function themeRead(){
+    try{
+      var v = window.localStorage.getItem(TKEY);
+      return (v === "light" || v === "dark") ? v : "dark";
+    }catch(err){ return "dark"; }
+  }
+  function themeApply(t, save){
+    if(t !== "light" && t !== "dark"){ t = "dark"; }
+    rootEl.setAttribute("data-theme", t);
+    if(tbtn){
+      tbtn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+      tbtn.setAttribute("title", t === "dark" ? "Passa al tema chiaro" : "Passa al tema scuro");
+    }
+    if(tmeta){ tmeta.setAttribute("content", TCOL[t]); }
+    if(save){
+      try{ window.localStorage.setItem(TKEY, t); }
+      catch(err){ /* archiviazione non disponibile: il tema vale per questa pagina */ }
+    }
+  }
+  themeApply(themeRead(), false);
+  if(tbtn){
+    tbtn.addEventListener("click", function(){
+      var next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      themeApply(next, true);
+      say(next === "dark" ? "Tema scuro attivo" : "Tema chiaro attivo");
+    });
   }
 
   /* copia link del capitolo */
