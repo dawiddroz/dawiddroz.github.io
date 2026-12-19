@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8">
+<html lang="it" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reps 101 — Board seller e tutorial per principianti</title>
 <meta name="description" content="Due pagine: la board dei seller affermati con catalogo Yupoo e il tutorial Reps 101 in 2 minuti.">
@@ -9,34 +9,56 @@
 <meta property="og:url" content="https://dawiddroz.github.io/reps-101/">
 <meta property="og:image" content="https://dawiddroz.github.io/reps-101/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14120E" id="tc">
+<script>(function(){try{var t=localStorage.getItem('reps101-tema');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);var m=document.getElementById('tc');}catch(e){}})();</script>
 <style>
-:root{--paper:#F5F1E8;--paper2:#FCFAF5;--ink:#17150F;--ink2:#423D35;--muted:#7B7466;--line:#E3DDD0;--linestrong:#CBC4B3;
---accent:#8C2E22;--olive:#5C6C49;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+:root{color-scheme:light;--paper:#F5F1E8;--paper2:#FCFAF5;--ink:#17150F;--ink2:#423D35;--muted:#7B7466;--line:#E3DDD0;--linestrong:#CBC4B3;
+--accent:#8C2E22;--olive:#5C6C49;--gold:#C9A25C;--hover:#F0EBDD;--btn-fg:#F5F1E8;--focus:#8C2E22;--shadow:rgba(23,21,15,.12);
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#14120E;--paper2:#1B1914;--ink:#F2EDE2;--ink2:#DDD6C8;--muted:#A9A294;--line:rgba(242,237,226,.14);--linestrong:rgba(242,237,226,.28);
+--accent:#D0705A;--olive:#8FA377;--gold:#C9A25C;--hover:#221F18;--btn-fg:#14120E;--focus:#E0BE7E;--shadow:rgba(0,0,0,.6)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:hidden}
-body{background:var(--paper);color:var(--ink2);font-family:var(--sans);font-size:16px;line-height:1.55;min-height:100dvh;display:flex;flex-direction:column}
+body{background:var(--paper);color:var(--ink2);font-family:var(--sans);font-size:16px;line-height:1.55;min-height:100dvh;display:flex;flex-direction:column;transition:background .18s ease,color .18s ease}
 .wrap{width:100%;max-width:760px;margin:0 auto;padding:26px 20px 34px;flex:1;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
 .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 12px;border:1.5px solid var(--linestrong);border-radius:999px;background:var(--paper2);color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease}
+.tbtn:hover{border-color:var(--focus);transform:translateY(-1px);box-shadow:0 6px 14px -10px var(--shadow)}
+.tbtn:active{transform:translateY(0)}
+.tbtn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.tbtn svg{width:16px;height:16px}
+:root[data-theme="dark"] .ico-sun{display:block}:root[data-theme="dark"] .ico-moon{display:none}
+:root[data-theme="light"] .ico-sun{display:none}:root[data-theme="light"] .ico-moon{display:block}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,9vw,54px);line-height:1.02;letter-spacing:-.01em;color:var(--ink);margin:14px 0 8px}
 h1 em{font-style:italic;color:var(--accent)}
 .lede{color:var(--ink2);max-width:52ch}
 .cards{display:grid;gap:14px;margin-top:26px}
-a.card{display:block;text-decoration:none;color:inherit;background:var(--paper2);border:1.5px solid var(--ink);border-radius:4px;padding:20px 20px 18px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
-a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-a.card:hover{transform:translateY(-2px);box-shadow:0 8px 0 rgba(23,21,15,.12)}
-a.card:active{transform:translateY(0);box-shadow:none;background:#F0EBDD}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--paper2);border:1.5px solid var(--linestrong);border-radius:6px;padding:20px 20px 18px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+a.card:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+a.card:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:0 10px 0 -2px var(--shadow);background:var(--hover)}
+a.card:active{transform:translateY(0);box-shadow:none}
 a.card .num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--accent)}
 a.card h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,6.4vw,34px);line-height:1.08;color:var(--ink);margin:6px 0 6px}
-a.card p{font-size:15px;color:var(--ink2);margin:0 0 12px}
-a.card .go{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--paper);background:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px}
-a.card.alt .go{background:var(--accent)}
+a.card p{font-size:15px;color:var(--ink2);margin:0 0 14px}
+a.card .go{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--btn-fg);background:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+a.card.alt .go{background:var(--accent);border-color:var(--accent);color:var(--btn-fg)}
+a.card:hover .go{transform:translateX(3px)}
+a.card:hover .go{box-shadow:0 6px 16px -10px var(--shadow)}
 .extra{margin-top:20px;font-size:13.5px;color:var(--muted)}
-.extra a{color:var(--ink)}
+.extra a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--linestrong);text-decoration-thickness:1.5px;text-underline-offset:3px;transition:text-decoration-color .18s ease,text-decoration-thickness .18s ease}
+.extra a:hover{text-decoration-color:var(--accent);text-decoration-thickness:2.5px}
+.extra a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:2px}
 footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--linestrong);font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body><div class="wrap">
+<div class="top"><span class="k">Reps 101 · 17/12/2026</span>
+<button class="tbtn" id="tbtn" type="button" aria-label="Cambia tema" aria-pressed="true" title="Passa al tema chiaro">
+<svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+<svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg>
+</button></div>
 <h1>Reps 101: <em>da dove iniziare</em></h1>
 <p class="lede">Due pagine, entrambe leggibili dal telefono. Nessuna app, nessuna registrazione.</p>
 <div class="cards">
@@ -55,4 +77,10 @@ footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--linestrong);f
 </div>
 <p class="extra">Dopo le prime 2-3 spedizioni puoi dare un'occhiata alla <a href="seller/board-seller.html">board completa (645 seller)</a>.</p>
 <footer>REPS 101 · aggiornato il 17/12/2026 · dawiddroz.github.io/reps-101</footer>
-</div></body></html>
+</div>
+<script>
+(function(){var k='reps101-tema',b=document.getElementById('tbtn'),m=document.getElementById('tc'),r=document.documentElement;
+function L(t){r.setAttribute('data-theme',t);b.setAttribute('aria-pressed',t==='dark'?'true':'false');b.title=t==='dark'?'Passa al tema chiaro':'Passa al tema scuro';if(m)m.content=t==='dark'?'#14120E':'#F5F1E8';}
+try{var s=localStorage.getItem(k);if(s!=='light'&&s!=='dark')s='dark';L(s);}catch(e){L('dark');}
+b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='dark'?'light':'dark';L(t);try{localStorage.setItem(k,t);}catch(e){}});})();
+</script></body></html>
